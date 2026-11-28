@@ -408,6 +408,7 @@ main{position:fixed;inset:var(--nav-h) 0 0 0}
 /* Block Quarry : notifications en haut (en bas, elles couvraient les boosters) ; ailleurs elles restent en bas */
 body[data-tab=blocks] .pt-toasts{bottom:auto;top:calc(env(safe-area-inset-top, 0px) + 96px)}
 @media (min-width:700px) and (min-aspect-ratio:1/1){body[data-tab=blocks] .pt-toasts{top:calc(env(safe-area-inset-top, 0px) + 124px)}}
+@media (min-width:1100px) and (min-aspect-ratio:1/1){body[data-tab=blocks] .pt-toasts{left:calc(50% + 230px);transform:none;top:140px;align-items:flex-start}body[data-tab=blocks] .pt-toasts div{max-width:300px}}
 /* Synth Horde : carte choisie à la manette */
 .nb-choice.pad{outline:3px solid #7ff6ff;outline-offset:2px;transform:translateY(-3px)}
 
