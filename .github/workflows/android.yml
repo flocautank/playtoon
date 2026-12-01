@@ -184,7 +184,7 @@ jobs:
   # démarre sans erreur, se joue, la coquille s'ouvre, le pont natif absent est toléré, aucun autre jeu ne fuit.
   # tools/smoke.mjs ne teste que le site : sans ce job, Block Quarry 1.6.0 → 1.9.x n'a pas démarré dans l'appli.
   apps-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
