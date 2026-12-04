@@ -90,6 +90,9 @@ bugs → contenu → durée de vie → identité graphique → enrichissement. P
 - 2026-12-02 · Block Quarry · durée de vie · — · no-op : 9 familles de jalons, grade, missions de la semaine et étoiles déjà en place (cf. 2026-11-27) ; aucun fil de progression sans prime identifié ; aucun fichier de jeu modifié ; smoke du site « OK — aucune erreur console » et apps-smoke « OK — applis : aucune erreur ».
 - 2026-12-02 · Nova Foundry · contenu · — · no-op : 8 défis, 8 Astérismes, 6 évènements du ciel, 126 succès, aucun trou de contenu identifiable sans partie réelle (cf. 2026-11-27) ; mêmes smokes verts.
 - 2026-12-02 · Synth Horde · identité graphique · — · no-op : captures 420×860 et 1280×720 relues (titre en lettres découpées, bouton « Start run » rose, décor filaire, compteur de quêtes), identité cohérente avec les nuits précédentes, aucune erreur console ; la fenêtre d'accueil Playtoon visible dans la capture est celle du banc de test web, absente des applis.
+- 2026-12-04 · Block Quarry · identité graphique · — · no-op : axe revu le 2026-11-28 (1.26.1) sans autre écart, aucun fichier de jeu modifié depuis 1.27.0 ; smoke du site « OK — aucune erreur console ». apps-smoke non relancé (aucun fichier modifié, node_modules des applis absents). Pas de partie jouée cette nuit.
+- 2026-12-04 · Nova Foundry · durée de vie · — · no-op : `sf-long` 40 h déjà mesuré le 2026-11-28 (plus de stagnation), 126 succès, aucun fichier modifié ; même smoke vert (défi Fondations perdues, sauvegarde absurde, clavier inclus).
+- 2026-12-04 · Synth Horde · enrichissement · — · no-op : axe saturé (cf. 2026-11-21/28), aucun fichier modifié ; même smoke vert. Reste à essayer en recette : Dé pipé et Trophée (1.30.0).
 
 ## Synth Horde vs Megabonk
 
