@@ -93,6 +93,9 @@ bugs → contenu → durée de vie → identité graphique → enrichissement. P
 - 2026-12-04 · Block Quarry · identité graphique · — · no-op : axe revu le 2026-11-28 (1.26.1) sans autre écart, aucun fichier de jeu modifié depuis 1.27.0 ; smoke du site « OK — aucune erreur console ». apps-smoke non relancé (aucun fichier modifié, node_modules des applis absents). Pas de partie jouée cette nuit.
 - 2026-12-04 · Nova Foundry · durée de vie · — · no-op : `sf-long` 40 h déjà mesuré le 2026-11-28 (plus de stagnation), 126 succès, aucun fichier modifié ; même smoke vert (défi Fondations perdues, sauvegarde absurde, clavier inclus).
 - 2026-12-04 · Synth Horde · enrichissement · — · no-op : axe saturé (cf. 2026-11-21/28), aucun fichier modifié ; même smoke vert. Reste à essayer en recette : Dé pipé et Trophée (1.30.0).
+- 2026-12-05 · Block Quarry · enrichissement · — · no-op : confort déjà complet (cf. 2026-11-18), aucun fichier de jeu modifié ; smoke du site « OK — aucune erreur console » et apps-smoke « OK — applis : aucune erreur ». Pas de partie jouée cette nuit.
+- 2026-12-05 · Nova Foundry · identité graphique · — · no-op : direction « atlas céleste » relevée sans écart le 2026-10-29 et 2026-11-15, aucun fichier modifié depuis ; mêmes smokes verts, pas de nouvelle capture.
+- 2026-12-05 · Synth Horde · bugs · — · no-op : aucun fichier modifié depuis 1.30.0 ; la run démarrée, le joystick et les classements passent en téléphone et PC (apps-smoke) ; pas de fuzz dédié cette nuit.
 
 ## Synth Horde vs Megabonk
 
