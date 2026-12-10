@@ -10,7 +10,7 @@ const b = await chromium.launch(); const p = await b.newPage();
 await p.goto(`http://localhost:${srv.address().port}/#blocks`); await p.waitForTimeout(500);
 const res = await p.evaluate(() => {
   const { S, place, fits, startLevel, linesToClear, N } = window.__bp, out = [];
-  for (let n = 1; n <= 140; n++) {
+  for (let n = 1; n <= 150; n++) {
     startLevel(n);
     while (!S.over) {
       let best = null;
@@ -32,5 +32,5 @@ const res = await p.evaluate(() => {
   }
   return out.join(' ');
 });
-console.log(res); const w = (res.match(/★/g) || []).length; console.log(`réussis ${w}/140`);
+console.log(res); const w = (res.match(/★/g) || []).length; console.log(`réussis ${w}/150`);
 await b.close(); srv.close();
