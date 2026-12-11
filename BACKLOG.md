@@ -96,6 +96,9 @@ bugs → contenu → durée de vie → identité graphique → enrichissement. P
 - 2026-12-05 · Block Quarry · enrichissement · — · no-op : confort déjà complet (cf. 2026-11-18), aucun fichier de jeu modifié ; smoke du site « OK — aucune erreur console » et apps-smoke « OK — applis : aucune erreur ». Pas de partie jouée cette nuit.
 - 2026-12-05 · Nova Foundry · identité graphique · — · no-op : direction « atlas céleste » relevée sans écart le 2026-10-29 et 2026-11-15, aucun fichier modifié depuis ; mêmes smokes verts, pas de nouvelle capture.
 - 2026-12-05 · Synth Horde · bugs · — · no-op : aucun fichier modifié depuis 1.30.0 ; la run démarrée, le joystick et les classements passent en téléphone et PC (apps-smoke) ; pas de fuzz dédié cette nuit.
+- 2026-12-11 · Block Quarry · durée de vie · — · no-op : 9 familles de jalons, grade, missions, étoiles et 150 niveaux déjà en place (cf. 2026-11-27) ; aucun fil de progression sans prime identifié, aucun fichier de jeu modifié depuis 1.28.0.
+- 2026-12-11 · Nova Foundry · identité graphique · — · no-op : captures 420×860 (introduction) et 1280×720 (forge) relues, astrolabe, petites capitales et or cohérents, rien de générique ; smoke du site « OK — aucune erreur console ». Aucun fichier modifié ; apps-smoke non relancé (node_modules des applis absents).
+- 2026-12-11 · Synth Horde · enrichissement · — · no-op : axe saturé (réglages de confort, pause auto, menus manette, aide aux commandes, cf. 2026-11-14/28) ; aucun manque identifiable sans partie réelle sur appareil ; même smoke vert.
 
 ## Synth Horde vs Megabonk
 
