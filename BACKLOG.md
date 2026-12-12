@@ -99,6 +99,9 @@ bugs → contenu → durée de vie → identité graphique → enrichissement. P
 - 2026-12-11 · Block Quarry · durée de vie · — · no-op : 9 familles de jalons, grade, missions, étoiles et 150 niveaux déjà en place (cf. 2026-11-27) ; aucun fil de progression sans prime identifié, aucun fichier de jeu modifié depuis 1.28.0.
 - 2026-12-11 · Nova Foundry · identité graphique · — · no-op : captures 420×860 (introduction) et 1280×720 (forge) relues, astrolabe, petites capitales et or cohérents, rien de générique ; smoke du site « OK — aucune erreur console ». Aucun fichier modifié ; apps-smoke non relancé (node_modules des applis absents).
 - 2026-12-11 · Synth Horde · enrichissement · — · no-op : axe saturé (réglages de confort, pause auto, menus manette, aide aux commandes, cf. 2026-11-14/28) ; aucun manque identifiable sans partie réelle sur appareil ; même smoke vert.
+- 2026-12-12 · Block Quarry · identité graphique · — · no-op : captures 420×860 tactile et 1280×720 relues (planches de pierre, lettres dorées, boutons gravés ; l'accueil Playtoon visible est celui du banc de test web, absent des applis), direction « Carrière » tenue, 0 erreur console ; aucun fichier de jeu modifié depuis 1.28.0.
+- 2026-12-12 · Nova Foundry · enrichissement · — · no-op : confort déjà complet (clavier, toucher long, effets calmes, vibration, introduction, hors-ligne ; cf. 2026-11-18, 2026-10-30) ; aucun manque identifiable sans test sur appareil.
+- 2026-12-12 · Synth Horde · bugs · — · no-op : aucun fichier modifié depuis 1.30.0 ; smoke du site « OK — aucune erreur console » (226 s) et apps-smoke « OK — applis : aucune erreur » (176 s, node_modules des applis installés cette nuit) ; run, classements et pont natif absent passent en téléphone et PC. Dé pipé et Trophée (1.30.0) toujours à essayer en recette.
 
 ## Synth Horde vs Megabonk
 
