@@ -1,6 +1,7 @@
 import { VERSIONS } from './version.js';
 import { t, addStrings, applyI18n, lang } from './i18n.js';
 import { SHELL } from './lang/shell.js';
+import './web-demo.js';   // démo web de Synth Horde : inactive tant que js/web-config.js n'est pas basculé
 addStrings(SHELL); applyI18n();
 const VKEY = { 'Block Quarry': 'blocks', 'Nova Foundry': 'forge', 'Synth Horde': 'bonk' };
 // Onglets : un seul jeu actif à la fois, les autres sont mis en pause.

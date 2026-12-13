@@ -318,6 +318,10 @@ const STAGES = [
     boss: { core: 0xb98bff, ring: 0xc8b8ff, ring2: 0x27e0ff, hp: 4, speed: 1.2, glow: 0.45 } },
 ];
 const ST = () => STAGES[S.stage || 0];
+// Démo web (site seulement, interrupteur js/web-config.js) : window.PT_DEMO n'existe que sur le site et seulement si l'interrupteur
+// est levé ; les applis ne le définissent jamais. La démo s'arrête au portail du premier monde (maxStage).
+const demo = () => (window.PT_DEMO && window.PT_DEMO.on ? window.PT_DEMO : null);
+const lastStage = () => demo() ? Math.min(demo().maxStage, STAGES.length - 1) : STAGES.length - 1;
 const pd = k => (S && S.pd && S.pd[k]) || 0;   // pédales écrasées pendant la run
 // minute de difficulté : l'étape 2 démarre comme la 8e minute et s'intensifie plus vite
 const diffMin = () => ST().m0 + (S.t - (S.stageT || 0)) / 60 * ST().mRate;
@@ -2460,7 +2464,7 @@ function updateInteract(dt) {
       txt = c.gold ? tr('nb.pChestGold') : c.free ? tr('nb.pChestFree') : S.gold >= chestPrice() ? tr('nb.pChest', { n: chestPrice() }) : tr('nb.pChestNo', { n: chestPrice(), g: S.gold });
     }
   }
-  if (S.portal && Math.hypot(S.portal.x - p.x, S.portal.z - p.z) < 3.5) { promptTarget = S.portal; txt = tr(S.stage < STAGES.length - 1 ? 'nb.pPortal' : 'nb.pPortalWin'); }
+  if (S.portal && Math.hypot(S.portal.x - p.x, S.portal.z - p.z) < 3.5) { promptTarget = S.portal; txt = tr(S.stage < lastStage() ? 'nb.pPortal' : 'nb.pPortalWin'); }
   for (const s of S.shrines) {
     if (s.used || !(Math.hypot(s.x - p.x, s.z - p.z) < 3.3 && Math.abs(s.y - p.y) < 3)) continue;
     if (S.portal && promptTarget === S.portal) break;   // le portail passe avant un sanctuaire voisin (le boss meurt parfois à côté d'un marchand)
@@ -2494,7 +2498,7 @@ function updateInteract(dt) {
 function interact() {
   const t = promptTarget; if (!t || t.open) return;
   promptTarget = null;   // une action par cible : un double appui avant la frame suivante n'ouvre plus deux fois le même coffre
-  if (t === S.portal) { if (S.stage < STAGES.length - 1) nextStage(); else endRun(true); return; }
+  if (t === S.portal) { if (S.stage < lastStage()) nextStage(); else endRun(true); return; }
   if (t.kind === 'shop' || t.kind === 'dup') {   // marchand / duplicateur : une fenêtre de choix, l'achat consomme le sanctuaire
     if (t.kind === 'dup' && !Object.keys(S.items).length) { msg(tr('nb.dupNone'), 1.5); return; }
     if (t.kind === 'dup' && S.gold < dupPrice()) { msg(tr('nb.noGold'), 1); return; }
@@ -2692,7 +2696,7 @@ function bossDeath() {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(2.3, 40), new THREE.MeshBasicMaterial({ color: 0xff3df0, transparent: true, opacity: 0.45, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); disc.position.y = 3; g.add(disc);
   g.position.set(x, y, z); levelGroup.add(g);
   S.portal = { x, y, z, g, ring };
-  msg(tr(S.stage < STAGES.length - 1 ? 'nb.portalOpen' : 'nb.portalFinal'), 4, '#27e0ff');
+  msg(tr(S.stage < lastStage() ? 'nb.portalOpen' : 'nb.portalFinal'), 4, '#27e0ff');
 }
 
 // ============================================================ effets 2.0 : traînées, marques au sol, ondes, halo lumineux
@@ -3614,7 +3618,7 @@ function statsHTML() {
 function renderEnd() {
   paintLb();
   const { surv, cr, newly, killedBy, best, heatRec, firstWin, ot, otRec, hr } = S.endInfo;
-  $('nb-endless').classList.toggle('hidden', !(S.won && !S.endless && !S.daily));
+  $('nb-endless').classList.toggle('hidden', !(S.won && !S.endless && !S.daily) || !!demo());
   // bandeau-affiche : portrait du héros et verdict sur une dalle inclinée (jaune pour une victoire, encre et rose sinon)
   const face = (portraits() || {})[S.ch.id];
   $('nb-endtitle').innerHTML = `<span class="nb-eslab${S.won ? ' win' : ''}" style="--c:${S.ch.col}">${face ? `<img class="nb-face" alt="" src="${face}">` : ''}<span>${S.endless ? tr('nb.otOver') : S.won ? tr('nb.victory') : tr('nb.dead')}</span></span>`;
@@ -3627,11 +3631,11 @@ function renderEnd() {
   const bigNum = n => n >= 1e7 ? new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 }).format(n) : num(n);   // tuile de 130 px : au-delà de 7 chiffres, forme abrégée
   const big = (a, b) => `<div class="nb-ebig"><b>${b}</b><span>${tr(a)}</span></div>`;   // les quatre chiffres de la run, en gros, comme un flyer
   $('nb-endstats').innerHTML = `<div class="nb-ebigs">${big('nb.eTime', `${Math.floor(surv / 60)}:${String(surv % 60).padStart(2, '0')}`) + big('nb.eLevel', S.level) + big('nb.eKills', bigNum(S.kills)) + big('nb.eDmg', bigNum(S.dmgDealt))}</div>`
-    + row('nb.eChests', S.chestsOpened) + row('nb.eChar', S.ch.name) + row('nb.eStage', (S.stage + 1) + ' / ' + STAGES.length)
+    + row('nb.eChests', S.chestsOpened) + row('nb.eChar', S.ch.name) + row('nb.eStage', (S.stage + 1) + ' / ' + (lastStage() + 1))
     + (S.heat ? row('nb.heat', '🔥 ' + S.heat) : '')
     + (S.dailyRes ? dailyEndHTML(S.dailyRes, row, full) : '')
     + (S.endless ? full(tr(otRec ? 'nb.otRec' : 'nb.otDone', { n: `${Math.floor(ot / 60)}:${String(ot % 60).padStart(2, '0')}` }), '#ff8a4d') : '')
-    + notes + full(tr('nb.eCredits', { n: num(cr) }), '#7ff6ff')
+    + (demo() ? demo().endHTML() : '') + notes + full(tr('nb.eCredits', { n: num(cr) }), '#7ff6ff')
     + (hr ? full(hr.r1 > hr.r0 ? tr('nb.hrUp', { name: S.ch.name, r: hr.r1 }) : tr('nb.hrGain', { n: num(hr.g), name: S.ch.name, r: hr.r1, next: hr.r1 >= HR_MAX ? '—' : num(hrNeed(hr.r1 + 1) - hr.x) }), S.ch.col) : '')
     + (S.questsNew || []).slice(0, 3).map(q => full(`🏆 ${questText(q)} — ${questReward(q)}`, '#ffc94d')).join('')
     + ((S.questsNew || []).length > 3 ? full(tr('nb.qMore', { n: S.questsNew.length - 3 }), '#ffc94d') : '')
