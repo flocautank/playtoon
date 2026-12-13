@@ -7,12 +7,14 @@ Relaxing, Tile-Matching, Singleplayer, Colorful, Cute, Minimalist, 2D, Family Fr
 **Controller**: none (mouse; the Steam Deck touchscreen works). **Steam Cloud**: yes (see `../../STEAM.md`). **Steam Leaderboards**: yes — daily challenge (one per UTC day), Classic record, Time Attack record (tick *Steam Leaderboards* in the store page features).
 **Content survey**: no violence, no nudity, no mature content, no in-game purchases, no ads → "All ages".
 
+**Steam Achievements**: yes — 29, to create from `achievements.md` (tick *Steam Achievements* in the store page features).
+
 Graphics: `art/` (every Steamworks size) · Screenshots: `screenshots/en/*.png` (1920×1080) + `screenshots/fr/`.
 
 ## Short description (≤ 300 characters)
-EN: `Drag colorful pieces onto an 8×8 grid, clear rows and columns, chain combos. 80 Adventure levels in eight chapters with gems, hard stones, frost and colour veins, a Quarry Log of ranks and weekly missions, a daily challenge and themes earned by rank. A calm, fair block puzzle — no ads.`
+EN: `Drag colorful pieces onto an 8×8 grid, clear rows and columns, chain combos. 150 Adventure levels in 15 chapters with gems, hard stones, frost, colour veins and geodes, a Quarry Log of ranks and weekly missions, a daily challenge and themes earned by rank. A calm, fair block puzzle — no ads.`
 
-FR: `Glisse des pièces sur une grille 8×8, complète lignes et colonnes, enchaîne les combos. 80 niveaux en huit chapitres avec gemmes, pierres dures, givre et filons, un Carnet du carrier (grades, missions de la semaine, médailles), un défi du jour et des thèmes gagnés par grade. Sans pub ni achat.`
+FR: `Glisse des pièces sur une grille 8×8, complète lignes et colonnes, enchaîne les combos. 150 niveaux en 15 chapitres avec gemmes, pierres dures, givre, filons et géodes, un Carnet du carrier (grades, missions de la semaine, médailles), un défi du jour et des thèmes gagnés par grade. Sans pub ni achat.`
 
 ## About this game
 ### EN
@@ -23,7 +25,7 @@ Drag pieces onto the 8×8 grid. Fill a row or a column and it clears. Clear seve
 
 FOUR WAYS TO PLAY
 • Classic — the endless mode: how far can you push your best score?
-• Adventure — 80 levels in eight chapters: free the gems trapped in stone, clear a number of lines, beat the move limit. Hard stones arrive at level 9 and need two clears; frost covers the floor from level 41; from level 61, colour veins ask you to clear blocks of one marked colour.
+• Adventure — 150 levels in 15 chapters: free the gems trapped in stone, clear a number of lines, beat the move limit. Hard stones need two clears; frost covers the floor from level 41; from level 61, colour veins ask you to clear blocks of one marked colour; from level 81, geodes mix gems and frost in the same level.
 • Daily challenge — the same grid and the same pieces for everyone, every day. Keep your streak alive.
 • Time Attack — two minutes on the clock, every line buys you time and points grow faster as you go.
 
@@ -47,7 +49,7 @@ Glisse les pièces sur la grille 8×8. Complète une ligne ou une colonne et ell
 
 QUATRE FAÇONS DE JOUER
 • Classique — le mode sans fin : jusqu'où iras-tu ?
-• Aventure — 80 niveaux en huit chapitres : libère les gemmes prisonnières de la pierre, efface un nombre de lignes, tiens dans la limite de coups. Les pierres dures arrivent au niveau 9 et s'effacent en deux fois ; le givre couvre le sol dès le niveau 41 ; dès le niveau 61, les filons de couleur demandent de dégager les blocs d'une couleur indiquée.
+• Aventure — 150 niveaux en 15 chapitres : libère les gemmes prisonnières de la pierre, efface un nombre de lignes, tiens dans la limite de coups. Les pierres dures s'effacent en deux fois ; le givre couvre le sol dès le niveau 41 ; dès le niveau 61, les filons de couleur demandent de dégager les blocs d'une couleur indiquée ; dès le niveau 81, les géodes mêlent gemmes et givre dans le même niveau.
 • Défi du jour — la même grille et les mêmes pièces pour tout le monde, chaque jour. Garde ta série.
 • Chrono — deux minutes, chaque ligne rend du temps et les points grimpent au fil de la partie.
 

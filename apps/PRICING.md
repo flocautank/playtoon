@@ -10,7 +10,7 @@ Prices are suggestions; each store converts them to local prices (accept the sto
 
 ## Why these prices
 - Small premium puzzle / idle games on Steam sell mostly between US$ 1.99 and 4.99; Synth Horde has the most content
-  (3 worlds, 9 weapons with evolutions, 6 characters, Heat levels), hence the top of the range.
+  (3 worlds, 15 weapons with evolutions, 9 heroes, Heat levels), hence the top of the range.
 - Synth Horde on mobile at 2,99 €: premium mobile survivors usually sit between 1,99 € and 4,99 €; a lower mobile price is normal.
 - The optional purchases in the free mobile games stay at the usual "remove ads / premium boost" level (2,99–3,99 €).
 

@@ -10,6 +10,8 @@ playable with A / B / Start / D-pad; the shop and settings still need the mouse 
 **Content survey**: "Some violence or gore" → **fantasy violence only**: cartoon enemies made of living audio gear (speakers, cassettes, TVs), no blood, no humans.
 No nudity, no mature content, no purchases, no ads. **Steam Cloud**: yes. **Steam Leaderboards**: yes — daily challenge (one per UTC day) and best survival (tick *Steam Leaderboards* in the store page features).
 
+**Steam Achievements**: yes — 29, to create from `achievements.md` (tick *Steam Achievements* in the store page features).
+
 Graphics: `art/` · Screenshots: `screenshots/en/` + `screenshots/fr/` (1920×1080).
 
 ## Short description (≤ 300 characters)
@@ -31,7 +33,7 @@ A 3D SURVIVOR THAT MOVES
 
 BUILD A DIFFERENT RUN EVERY TIME
 • 15 weapons, from the Blaster to homing Rockets — each evolves at level 8 with the right tome
-• 12 tomes and 30 items that stack into wild builds
+• 12 tomes and over 40 items that stack into wild builds
 • Shrines, a merchant, a duplicator, elite challenges and flight-case chests to push your luck
 
 A CAST THAT MAKES NOISE
@@ -41,7 +43,7 @@ A CAST THAT MAKES NOISE
 
 PERMANENT PROGRESSION
 • Earn credits every run and spend them on 9 permanent upgrades
-• 60 quests that unlock new heroes, weapons and content
+• 73 quests that unlock new heroes, weapons and content
 • Beat the game, then climb five levels of Heat — tougher hordes, bigger rewards
 
 • Keyboard and mouse or gamepad
@@ -62,7 +64,7 @@ UN SURVIVOR EN 3D QUI BOUGE
 
 UNE RUN DIFFÉRENTE À CHAQUE FOIS
 • 15 armes, du Blaster aux Roquettes à tête chercheuse — chacune évolue au niveau 8 avec le bon tome
-• 12 tomes et 30 objets qui se combinent en builds improbables
+• 12 tomes et plus de 40 objets qui se combinent en builds improbables
 • Sanctuaires, marchand, duplicateur, défis d'élites et coffres en flight-case pour tenter ta chance
 
 UNE DISTRIBUTION QUI FAIT DU BRUIT
@@ -72,7 +74,7 @@ UNE DISTRIBUTION QUI FAIT DU BRUIT
 
 UNE PROGRESSION PERMANENTE
 • Gagne des crédits à chaque run et dépense-les en 9 améliorations permanentes
-• 60 quêtes qui débloquent héros, armes et contenu
+• 73 quêtes qui débloquent héros, armes et contenu
 • Termine le jeu, puis grimpe cinq niveaux de Chaleur — hordes plus dures, récompenses plus grosses
 
 • Clavier et souris ou manette

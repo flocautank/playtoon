@@ -7,6 +7,8 @@ Resource Management, Atmospheric, Stylized, 2D, Strategy, Offline.
 **Controller**: none (mouse; Steam Deck touchscreen works). **Steam Cloud**: yes. **Content survey**: all ages, no purchases, no ads.
 Note: the game keeps producing while closed (offline progress), up to 8 hours.
 
+**Steam Achievements**: yes — 30, to create from `achievements.md` (tick *Steam Achievements* in the store page features).
+
 Graphics: `art/` · Screenshots: `screenshots/en/` + `screenshots/fr/` (1920×1080).
 
 ## Short description (≤ 300 characters)
@@ -22,15 +24,15 @@ The star is waiting. Tap it, collect stardust, and build a foundry that never sl
 A STAR THAT GROWS WITH YOU
 • Your star evolves through 10 stages: red, orange and yellow, white, blue giant and supergiant, hypergiant, pulsar, magnetar, quasar
 • 12 cosmic forges, from a humble Spark to the Star Anvil
-• 138 upgrades, forge synergies and doubling milestones
-• Golden comets, dark comets, shooting stars and five sky events: eclipse, shooting-star shower, conjunction, solar flare, aurora
+• 139 upgrades, forge synergies and doubling milestones
+• Golden comets, dark comets, shooting stars and six sky events: eclipse, shooting-star shower, conjunction, solar flare, aurora, perihelion
 • Offline progress: your foundry keeps producing while the game is closed — and welcomes you back with the haul
 
 LAYERS OF PROGRESSION
 • Supernova — reset your run for Novae, a permanent production bonus
 • Constellation — a permanent tree of 66 nodes, then the endless Stellar Mastery
 • Asterisms — chart eight figures star by star (the Crucible, the Lyre, the Sextant, the Scales…), each strengthening one mechanic; they survive everything
-• Challenges — six runs under a constraint, each with a permanent reward
+• Challenges — eight runs under a constraint, each with a permanent reward
 • Big Bang — the second prestige: trade your Novae for Singularities, automate your Galaxy and power the Stellar Engine
 
 ALWAYS SOMETHING TO DO
@@ -38,7 +40,7 @@ ALWAYS SOMETHING TO DO
 • Guild rank — seals raise you from Apprentice to Grand master, +3% production per rank, forever
 • Daily Watch — three new goals every day, a chest and a streak bonus
 • Logbook — your notable Supernovae, stages, records and ranks, with the time they took
-• 102 achievements, each a permanent production bonus
+• 126 achievements, each a permanent production bonus
 
 PLAYS YOUR WAY
 • Click as much as you like, or let the Automaton click for you
@@ -53,15 +55,15 @@ L'étoile t'attend. Touche-la, récolte la poussière d'étoile et bâtis une fo
 UNE ÉTOILE QUI GRANDIT AVEC TOI
 • Ton étoile évolue en 10 stades : naines rouge et orange, étoiles jaune et blanche, géante et supergéante bleues, hypergéante, pulsar, magnétar, quasar
 • 12 forges cosmiques, de l'humble Étincelle à l'Enclume stellaire
-• 138 améliorations, des synergies entre forges et des paliers qui doublent la production
-• Comètes dorées, comètes sombres, étoiles filantes et cinq évènements du ciel : éclipse, pluie d'étoiles filantes, conjonction, éruption solaire, aurore
+• 139 améliorations, des synergies entre forges et des paliers qui doublent la production
+• Comètes dorées, comètes sombres, étoiles filantes et six évènements du ciel : éclipse, pluie d'étoiles filantes, conjonction, éruption solaire, aurore, périhélie
 • Progression hors-ligne : ta fonderie produit jeu fermé — et t'accueille avec la récolte
 
 DES COUCHES DE PROGRESSION
 • Supernova — recommence ta run contre des Novae, un bonus de production permanent
 • Constellation — un arbre permanent de 66 nœuds, puis la Maîtrise stellaire sans fin
 • Astérismes — trace huit figures étoile par étoile (le Creuset, la Lyre, le Sextant, la Balance…), chacune renforce un mécanisme ; elles survivent à tout
-• Défis — six runs sous contrainte, chacune avec une récompense permanente
+• Défis — huit runs sous contrainte, chacune avec une récompense permanente
 • Big Bang — le deuxième prestige : échange tes Novae contre des Singularités, automatise ta Galaxie et alimente le Moteur stellaire
 
 TOUJOURS QUELQUE CHOSE À FAIRE
@@ -69,7 +71,7 @@ TOUJOURS QUELQUE CHOSE À FAIRE
 • Rang de compagnonnage — les sceaux te font passer d'Apprenti à Grand maître, +3 % de production par rang, pour toujours
 • Veille du jour — trois nouveaux objectifs chaque jour, un coffre et une série de jours
 • Carnet de bord — tes Supernovae marquantes, stades, records et rangs, avec le temps qu'il t'a fallu
-• 102 succès, chacun un bonus de production permanent
+• 126 succès, chacun un bonus de production permanent
 
 À TON RYTHME
 • Clique autant que tu veux, ou laisse l'Automate cliquer pour toi
