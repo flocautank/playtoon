@@ -14,7 +14,7 @@ once it is configured (see `../src/app.js`, `../../shared/scores.js`).
 All functionality is available without special access (no login).
 
 ## Content rating (IARC questionnaire)
-Category: **Game**. Violence: fantasy violence against abstract geometric enemies, no blood, no humans. Sexuality: none.
+Category: **Game**. Violence: cartoon fantasy violence against living audio gear (speakers, cassettes, TVs), no blood, no humans. Sexuality: none.
 Language: none. Controlled substances: none. Gambling / simulated gambling: none (chests give random in-run upgrades bought
 with in-game gold only). User interaction / chat / sharing location: none. Digital purchases: **no**.
 Expected result: PEGI 7 / ESRB Everyone 10+ (likely).

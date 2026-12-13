@@ -29,7 +29,7 @@ function createWindow() {
     minWidth: 800, minHeight: 600, backgroundColor: GAME.bg, title: GAME.title, show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, 'icon.png'), fullscreen: !!st.fullscreen,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: !app.isPackaged, spellcheck: false,
-      additionalArguments: GAME.boards ? ['--pt-scores'] : [] },   // classements : seulement les jeux qui en ont
+      additionalArguments: [...(GAME.boards ? ['--pt-scores'] : []), ...(GAME.achievements ? ['--pt-ach'] : [])] },   // classements : seulement les jeux qui en ont
   });
   win.loadURL('app://game/index.html');
   win.once('ready-to-show', () => win.show());
@@ -58,11 +58,18 @@ app.whenReady().then(() => {
   ipcMain.handle('pt:isFullscreen', () => win.isFullScreen());
   ipcMain.on('pt:quit', () => app.quit());
   // classements Steam (Block Quarry, Synth Horde) : jamais d'exception vers la page, « indisponible » au pire
-  if (GAME.boards) {
+  if (GAME.boards || GAME.achievements) {
     const steam = require('./steam.cjs').createSteam(GAME);
-    ipcMain.handle('pt:lb-status', () => steam.status());
-    ipcMain.handle('pt:lb-submit', (e, board, score, day) => steam.submit(board, score, day));
-    ipcMain.handle('pt:lb-entries', (e, board) => steam.entries(board));
+    if (GAME.boards) {
+      ipcMain.handle('pt:lb-status', () => steam.status());
+      ipcMain.handle('pt:lb-submit', (e, board, score, day) => steam.submit(board, score, day));
+      ipcMain.handle('pt:lb-entries', (e, board) => steam.entries(board));
+    }
+    // succès Steam (les trois jeux) : la page ne peut que demander le déblocage d'un nom déclaré
+    if (GAME.achievements) {
+      ipcMain.handle('pt:ach-status', () => steam.status());
+      ipcMain.handle('pt:ach-unlock', (e, name) => steam.unlock(name));
+    }
   }
   createWindow();
 });

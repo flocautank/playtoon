@@ -37,12 +37,12 @@ The grid is alive — and the music wants you gone. Speakers waddle, cassettes m
 
 ★ BUILD A DIFFERENT RUN EVERY TIME
 • 15 weapons, from the Blaster to homing Rockets — each one evolves at level 8 with the right tome
-• 12 tomes and 30 items that stack into wild builds
+• 12 tomes and 39 items that stack into wild builds
 • Shrines, a merchant, a duplicator, elite challenges and flight-case chests to push your luck
 
 ★ PERMANENT PROGRESSION
 • Earn credits every run and spend them on 9 permanent upgrades
-• 60 quests that unlock new content
+• 73 quests that unlock new content
 • Beat the game, then climb five levels of Heat
 
 ★ BUY ONCE, PLAY FOREVER
@@ -79,12 +79,12 @@ La grille est vivante — et la musique veut ta peau. Les enceintes se dandinent
 
 ★ UNE RUN DIFFÉRENTE À CHAQUE FOIS
 • 15 armes, du Blaster aux Roquettes à tête chercheuse — chacune évolue au niveau 8 avec le bon tome
-• 12 tomes et 30 objets qui se combinent en builds improbables
+• 12 tomes et 39 objets qui se combinent en builds improbables
 • Sanctuaires, marchand, duplicateur, défis d'élites et coffres en flight-case pour tenter ta chance
 
 ★ UNE PROGRESSION PERMANENTE
 • Gagne des crédits à chaque run et dépense-les en 9 améliorations permanentes
-• 60 quêtes qui débloquent du contenu
+• 73 quêtes qui débloquent du contenu
 • Termine le jeu, puis grimpe cinq niveaux de Chaleur
 
 ★ ACHETÉ UNE FOIS, À TOI POUR TOUJOURS

@@ -1,4 +1,4 @@
-// Classements Steam (Block Quarry, Synth Horde ; jamais Nova Foundry) — processus principal seulement. Le jeu n'y accède
+// Classements Steam (Block Quarry, Synth Horde ; jamais Nova Foundry) et succès Steam (les trois jeux) — processus principal seulement. Le jeu n'y accède
 // que par les trois appels du preload (pt:lb-status, pt:lb-submit, pt:lb-entries).
 // Steamworks par steamworks.js (fork maintenu @pipelab/steamworks.js, binaire copié dans steamworks/ par build.mjs).
 // Steam non lancé, jeu non lancé depuis Steam et sans App ID, binaire absent : indisponible, sans erreur ni blocage.
@@ -13,7 +13,7 @@ const SORT_DESC = 1, SHOW_NUMBER = 0, SHOW_SECONDS = 1, GLOBAL = 0, AROUND_USER 
 
 function createSteam(GAME) {
   let client = null;
-  if (GAME.boards) {
+  if (GAME.boards || GAME.achievements) {
     try {
       const sw = require(path.join(__dirname, 'steamworks', 'index.js'));
       // App ID : celui de la construction (variable <PRÉFIXE>_STEAM_APPID) ; sinon celui que Steam donne au lancement
@@ -33,8 +33,14 @@ function createSteam(GAME) {
     return handles[name];
   };
   const nameOf = id => { try { const n = client.friends.getFriendName(id); return n && n !== '[unknown]' ? n : '—'; } catch (e) { return '—'; } };
+  const ACH = new Set(GAME.achievements || []);
   return {
     status: () => ({ ok: !!client }),
+    // succès Steam : seulement un nom déclaré à la construction (apps/shared/achievements.mjs) ; jamais d'exception
+    unlock(name) {
+      if (!client || typeof name !== 'string' || !ACH.has(name)) return false;
+      try { return client.achievement.isActivated(name) || client.achievement.activate(name) === true; } catch (e) { return false; }
+    },
     async submit(key, score, day) {
       const def = client && GAME.boards[key];
       score = Math.floor(+score);

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 import { buildApp } from '../shared/build-app.mjs';
 import { GAMES } from './games.mjs';
 import { LEADERBOARDS } from '../shared/leaderboards.mjs';
+import { achievementsOf } from '../shared/achievements.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = fileURLToPath(new URL('./', import.meta.url));
@@ -27,12 +28,14 @@ for (const id of ids.length ? ids : Object.keys(GAMES)) {
   mkdirSync(dir + 'src', { recursive: true });
   // classements du jeu (nom Steam, quotidien, format, bornes, libellé) — null pour Nova Foundry
   const boards = g.scores ? LEADERBOARDS[g.scores].boards : null;
+  // succès Steam du jeu (apps/shared/achievements.mjs) : les trois jeux en ont
+  const ach = achievementsOf(g.game);
   // point d'entrée : le jeu + la coquille PC (aucune publicité, aucun achat ; classements Steam pour BQ et SH)
   writeFileSync(dir + 'src/app.js', `// généré par apps/desktop/build.mjs — ne pas modifier à la main
 import '../../../../../js/${{ blocks: 'blocks', forge: 'clicker', bonk: 'bonk' }[g.game]}.js';
 import { initDesktop } from '../../../src/shell.js';
 import { CONFIG } from './config.js';
-initDesktop({ game: '${g.game}', gearHost: ${JSON.stringify(g.gearHost)}, gearIcon: ${JSON.stringify(g.gearIcon)}, version: CONFIG.version, music: ${g.music}${boards ? ', scores: ' + JSON.stringify(Object.fromEntries(Object.entries(boards).map(([k, b]) => [k, { label: b.label, daily: !!b.daily, time: !!b.time }]))) : ''} });
+initDesktop({ game: '${g.game}', gearHost: ${JSON.stringify(g.gearHost)}, gearIcon: ${JSON.stringify(g.gearIcon)}, version: CONFIG.version, music: ${g.music}, achievements: ${JSON.stringify(ach)}${boards ? ', scores: ' + JSON.stringify(Object.fromEntries(Object.entries(boards).map(([k, b]) => [k, { label: b.label, daily: !!b.daily, time: !!b.time }]))) : ''} });
 `);
   const cfg = await buildApp({ dir, section: g.section, versionKey: g.versionKey, title: g.title, ads: false, esbuild });
   // dossier d'application Electron : main + preload + jeu
@@ -41,7 +44,7 @@ initDesktop({ game: '${g.game}', gearHost: ${JSON.stringify(g.gearHost)}, gearIc
   copyFileSync(HERE + 'electron/main.cjs', stage + 'main.cjs');
   copyFileSync(HERE + 'electron/preload.cjs', stage + 'preload.cjs');
   const appIdVar = process.env[g.steamPrefix + '_STEAM_APPID'] || '';
-  if (boards) {
+  if (boards || ach.length) {
     copyFileSync(HERE + 'electron/steam.cjs', stage + 'steam.cjs');
     // steamworks.js : index.js + binaires des systèmes construits (ou de tous pour --stage-only)
     const SW = HERE + 'node_modules/@pipelab/steamworks.js/', want = stageOnly || !plats.length ? null : plats.map(p => ({ win: 'win64', linux: 'linux64', mac: 'osx' })[p]);
@@ -51,7 +54,9 @@ initDesktop({ game: '${g.game}', gearHost: ${JSON.stringify(g.gearHost)}, gearIc
   }
   copyFileSync(HERE + g.icon, stage + 'icon.png');
   writeFileSync(stage + 'game.json', JSON.stringify({ title: g.title, bg: g.bg, width: g.width, height: g.height,
-    ...(boards ? { boards: Object.fromEntries(Object.entries(boards).map(([k, b]) => [k, { steam: b.steam, daily: !!b.daily, time: !!b.time, min: b.min, max: b.max }])), steamAppId: /^\d+$/.test(appIdVar) ? appIdVar : '' } : {}) }));
+    ...(ach.length ? { achievements: ach.map(a => a.api) } : {}),
+    ...(boards ? { boards: Object.fromEntries(Object.entries(boards).map(([k, b]) => [k, { steam: b.steam, daily: !!b.daily, time: !!b.time, min: b.min, max: b.max }])) } : {}),
+    ...(boards || ach.length ? { steamAppId: /^\d+$/.test(appIdVar) ? appIdVar : '' } : {}) }));
   writeFileSync(stage + 'package.json', JSON.stringify({ name: id, productName: g.title, version: cfg.version, description: g.title, author: 'Playtoon', main: 'main.cjs', license: 'UNLICENSED' }, null, 2));
   if (stageOnly) { console.log(`${id} : ${stage} prêt (electron ${electronVersion})`); continue; }
 
@@ -67,14 +72,14 @@ initDesktop({ game: '${g.game}', gearHost: ${JSON.stringify(g.gearHost)}, gearIc
     config: {
       appId: g.appId, productName: g.title, executableName: g.exe, electronVersion, copyright: '© 2026 Playtoon',
       directories: { output: `${HERE}dist/${id}`, buildResources: stage },
-      files: ['main.cjs', 'preload.cjs', 'game.json', 'icon.png', 'www/**/*', 'package.json', ...(boards ? ['steam.cjs', 'steamworks/**/*'] : [])],
+      files: ['main.cjs', 'preload.cjs', 'game.json', 'icon.png', 'www/**/*', 'package.json', ...(boards || ach.length ? ['steam.cjs', 'steamworks/**/*'] : [])],
       asar: true, compression: 'normal',
-      asarUnpack: boards ? ['steamworks/**/*'] : [],   // binaires natifs Steam : hors de l'archive asar
+      asarUnpack: boards || ach.length ? ['steamworks/**/*'] : [],   // binaires natifs Steam : hors de l'archive asar
       win: { icon: 'icon.png', signAndEditExecutable: true },
       linux: { icon: 'icon.png', category: 'Game', executableName: g.exe.toLowerCase() },
       // macOS : signature ad hoc (Apple Silicon refuse un binaire non signé) ; notarisation facultative pour Steam
       // x64ArchFiles : binaires Steam déjà universels (ou propres à une architecture), identiques dans les deux moitiés
-      mac: { icon: 'icon.png', category: 'public.app-category.games', identity: '-', hardenedRuntime: false, gatekeeperAssess: false, ...(boards ? { x64ArchFiles: '**/steamworks/**' } : {}) },
+      mac: { icon: 'icon.png', category: 'public.app-category.games', identity: '-', hardenedRuntime: false, gatekeeperAssess: false, ...(boards || ach.length ? { x64ArchFiles: '**/steamworks/**' } : {}) },
     },
   });
   // Linux : lanceur pour Steam (le bac à sable de Chromium n'est pas disponible dans le conteneur Steam Linux Runtime)

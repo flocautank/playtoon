@@ -10,7 +10,7 @@ Prices are suggestions; each store converts them to local prices (accept the sto
 
 ## Why these prices
 - Small premium puzzle / idle games on Steam sell mostly between US$ 1.99 and 4.99; Synth Horde has the most content
-  (3 worlds, 9 weapons with evolutions, 6 characters, Heat levels), hence the top of the range.
+  (3 worlds, 15 weapons with evolutions, 9 heroes, Heat levels), hence the top of the range.
 - Synth Horde on mobile at 2,99 €: premium mobile survivors usually sit between 1,99 € and 4,99 €; a lower mobile price is normal.
 - The optional purchases in the free mobile games stay at the usual "remove ads / premium boost" level (2,99–3,99 €).
 
@@ -31,4 +31,7 @@ above all for **Synth Horde** (paid everywhere else) and for the Steam versions.
 1. **Keep everything free on the web** as a showcase (simplest; some buyers will notice the free version).
 2. **Web = demo** (recommended for Synth Horde): first world only on the web, with a "Get the full game" link to the stores.
 3. **Remove Synth Horde from the website** once it is on sale.
-Nothing has been changed on the website yet: this is your call.
+Option 2 is **implemented behind one switch** and **off by default** (the website is unchanged): in `js/web-config.js` set
+`synthHordeDemo: true` (and `fullGameUrl` to the store page once it exists). The web Synth Horde then stops at the portal of the
+first world with a "Get the full game" message; Block Quarry and Nova Foundry and all native apps are untouched.
+Tested both ways by `node tools/demo-smoke.mjs`. Option 3 = remove the Synth Horde tab: not implemented. This is your call.

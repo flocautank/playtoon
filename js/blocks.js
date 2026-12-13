@@ -665,8 +665,9 @@ function calendarHTML() {
   for (let dd = 1; dd <= days; dd++) { const k = ym * 100 + dd, st = h[k] || 0; g += `<i class="s${st}${dd === td ? ' today' : ''}${dd > td ? ' fut' : ''}">${dd}<b>${st ? '★'.repeat(st) : ''}</b></i>`; }
   return `<div class="bp-calh">${(DAILY.trophies || {})[ym] ? '🏆 ' : ''}${t('bp.calTitle', { month: date(d0, { month: 'long', timeZone: 'UTC' }), n: got })}</div><div class="bp-calg">${g}</div>`;
 }
+const siteLink = () => { const n = document.getElementById('nav'); return n && n.dataset.share ? '\n' + n.dataset.share : ''; };   // adresse portée par la page du site (absente d'une appli)
 function shareDaily() {
-  const st = dailyStars(DAILY.best), txt = t('bp.shareTxt', { date: todayLabel(), stars: '★'.repeat(st) + '☆'.repeat(3 - st), score: num(DAILY.best), n: DAILY.streak }) + '\nhttps://flocautank.github.io/playtoon/';
+  const st = dailyStars(DAILY.best), txt = t('bp.shareTxt', { date: todayLabel(), stars: '★'.repeat(st) + '☆'.repeat(3 - st), score: num(DAILY.best), n: DAILY.streak }) + siteLink();   // le lien du site seulement depuis le site : une appli ne renvoie jamais vers lui
   if (navigator.share) navigator.share({ text: txt }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => window.ptToast && window.ptToast(t('bp.shared')), () => {});
 }

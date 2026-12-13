@@ -711,17 +711,17 @@ Object.assign(pt, {"nb.autoPause": "Pausa automática ao sair do app"});
 
 // classements natifs (1.21.0, applis seulement)
 const LB = {
-  en: { lbBtn: 'Leaderboard', lbAll: 'Leaderboards', lbDailyTip: 'Daily challenge leaderboard', 'lb.daily': 'Daily challenge', 'lb.survival': 'Best survival',
+  en: { share: '📤 Share my result', shared: 'Result copied — paste it anywhere', shareTxt: 'Synth Horde · Daily {date} · {res} {score} · {time} · {hero}', lbBtn: 'Leaderboard', lbAll: 'Leaderboards', lbDailyTip: 'Daily challenge leaderboard', 'lb.daily': 'Daily challenge', 'lb.survival': 'Best survival',
     'lb.title': 'Leaderboards', 'lb.top': 'Top 10', 'lb.around': 'Around you', 'lb.empty': 'No score yet: be the first!', 'lb.offline': 'Leaderboard unavailable right now.', 'lb.loading': 'Loading…', 'lb.today': 'Today (UTC)' },
-  fr: { lbBtn: 'Classement', lbAll: 'Classements', lbDailyTip: 'Classement du défi du jour', 'lb.daily': 'Défi du jour', 'lb.survival': 'Meilleure survie',
+  fr: { share: '📤 Partager mon résultat', shared: 'Résultat copié — colle-le où tu veux', shareTxt: 'Synth Horde · Défi du {date} · {res} {score} · {time} · {hero}', lbBtn: 'Classement', lbAll: 'Classements', lbDailyTip: 'Classement du défi du jour', 'lb.daily': 'Défi du jour', 'lb.survival': 'Meilleure survie',
     'lb.title': 'Classements', 'lb.top': 'Top 10', 'lb.around': 'Autour de toi', 'lb.empty': 'Aucun score pour l’instant : sois le premier !', 'lb.offline': 'Classement indisponible pour le moment.', 'lb.loading': 'Chargement…', 'lb.today': 'Aujourd’hui (UTC)' },
-  es: { lbBtn: 'Clasificación', lbAll: 'Clasificaciones', lbDailyTip: 'Clasificación del desafío diario', 'lb.daily': 'Desafío diario', 'lb.survival': 'Mejor supervivencia',
+  es: { share: '📤 Compartir mi resultado', shared: 'Resultado copiado: pégalo donde quieras', shareTxt: 'Synth Horde · Reto del {date} · {res} {score} · {time} · {hero}', lbBtn: 'Clasificación', lbAll: 'Clasificaciones', lbDailyTip: 'Clasificación del desafío diario', 'lb.daily': 'Desafío diario', 'lb.survival': 'Mejor supervivencia',
     'lb.title': 'Clasificaciones', 'lb.top': 'Top 10', 'lb.around': 'A tu alrededor', 'lb.empty': 'Aún no hay puntuaciones: ¡sé el primero!', 'lb.offline': 'Clasificación no disponible ahora mismo.', 'lb.loading': 'Cargando…', 'lb.today': 'Hoy (UTC)' },
-  de: { lbBtn: 'Bestenliste', lbAll: 'Bestenlisten', lbDailyTip: 'Bestenliste der Tagesherausforderung', 'lb.daily': 'Tagesherausforderung', 'lb.survival': 'Längstes Überleben',
+  de: { share: '📤 Ergebnis teilen', shared: 'Ergebnis kopiert – füge es überall ein', shareTxt: 'Synth Horde · Tagesziel {date} · {res} {score} · {time} · {hero}', lbBtn: 'Bestenliste', lbAll: 'Bestenlisten', lbDailyTip: 'Bestenliste der Tagesherausforderung', 'lb.daily': 'Tagesherausforderung', 'lb.survival': 'Längstes Überleben',
     'lb.title': 'Bestenlisten', 'lb.top': 'Top 10', 'lb.around': 'Um dich herum', 'lb.empty': 'Noch kein Ergebnis: sei der Erste!', 'lb.offline': 'Bestenliste gerade nicht verfügbar.', 'lb.loading': 'Lädt…', 'lb.today': 'Heute (UTC)' },
-  it: { lbBtn: 'Classifica', lbAll: 'Classifiche', lbDailyTip: 'Classifica della sfida del giorno', 'lb.daily': 'Sfida del giorno', 'lb.survival': 'Miglior sopravvivenza',
+  it: { share: '📤 Condividi il risultato', shared: 'Risultato copiato: incollalo dove vuoi', shareTxt: 'Synth Horde · Sfida del {date} · {res} {score} · {time} · {hero}', lbBtn: 'Classifica', lbAll: 'Classifiche', lbDailyTip: 'Classifica della sfida del giorno', 'lb.daily': 'Sfida del giorno', 'lb.survival': 'Miglior sopravvivenza',
     'lb.title': 'Classifiche', 'lb.top': 'Top 10', 'lb.around': 'Intorno a te', 'lb.empty': 'Ancora nessun punteggio: sii il primo!', 'lb.offline': 'Classifica non disponibile al momento.', 'lb.loading': 'Caricamento…', 'lb.today': 'Oggi (UTC)' },
-  pt: { lbBtn: 'Classificação', lbAll: 'Classificações', lbDailyTip: 'Classificação do desafio do dia', 'lb.daily': 'Desafio do dia', 'lb.survival': 'Melhor sobrevivência',
+  pt: { share: '📤 Partilhar o resultado', shared: 'Resultado copiado — cola-o onde quiseres', shareTxt: 'Synth Horde · Desafio de {date} · {res} {score} · {time} · {hero}', lbBtn: 'Classificação', lbAll: 'Classificações', lbDailyTip: 'Classificação do desafio do dia', 'lb.daily': 'Desafio do dia', 'lb.survival': 'Melhor sobrevivência',
     'lb.title': 'Classificações', 'lb.top': 'Top 10', 'lb.around': 'Perto de você', 'lb.empty': 'Ainda sem pontuação: seja o primeiro!', 'lb.offline': 'Classificação indisponível no momento.', 'lb.loading': 'Carregando…', 'lb.today': 'Hoje (UTC)' },
 };
 for (const [l, o] of Object.entries({ en, fr, es, de, it, pt })) for (const [k, v] of Object.entries(LB[l])) o['nb.' + k] = v;

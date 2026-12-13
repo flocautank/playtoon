@@ -22,7 +22,7 @@ Tap the star. Collect stardust. Build forges that keep working while you are awa
 ★ A STAR THAT GROWS WITH YOU
 • Your star evolves through 10 stages, from a red dwarf to a blue hypergiant, a pulsar and a quasar
 • 12 cosmic forges, from a humble Spark to the Star Anvil
-• 138 upgrades, forge synergies and doubling milestones
+• 139 upgrades, forge synergies and doubling milestones
 • Golden comets, dark comets, shooting stars and six sky events: eclipse, shooting-star shower, conjunction, solar flare, aurora, perihelion
 • Offline progress: your foundry keeps producing while you sleep
 
@@ -31,7 +31,7 @@ Tap the star. Collect stardust. Build forges that keep working while you are awa
 • Constellation: a permanent tree of 66 nodes, then Stellar Mastery
 • Asterisms: chart eight figures star by star — the Crucible, the Lyre, the Sextant… — each strengthening one mechanic
 • Big Bang: the second prestige — trade Novae for Singularities and automate your Galaxy
-• 6 challenges with permanent rewards and 108 achievements
+• 8 challenges with permanent rewards and 126 achievements
 
 ★ ALWAYS SOMETHING TO DO
 • Forge Orders: three goals cut to your current run, each paying Novae and a seal
@@ -68,7 +68,7 @@ Touche l'étoile. Récolte la poussière d'étoile. Bâtis des forges qui travai
 ★ UNE ÉTOILE QUI GRANDIT AVEC TOI
 • Ton étoile évolue en 10 stades, de la naine rouge à l'hypergéante bleue, au pulsar et au quasar
 • 12 forges cosmiques, de l'humble Étincelle à l'Enclume stellaire
-• 138 améliorations, des synergies entre forges et des paliers qui doublent la production
+• 139 améliorations, des synergies entre forges et des paliers qui doublent la production
 • Comètes dorées, comètes sombres, étoiles filantes et six évènements du ciel : éclipse, pluie d’étoiles filantes, conjonction, éruption solaire, aurore, périhélie
 • Progression hors-ligne : ta fonderie produit pendant que tu dors
 
@@ -77,7 +77,7 @@ Touche l'étoile. Récolte la poussière d'étoile. Bâtis des forges qui travai
 • Constellation : un arbre permanent de 66 nœuds, puis la Maîtrise stellaire
 • Astérismes : trace huit figures étoile par étoile — le Creuset, la Lyre, le Sextant… — chacune renforce un mécanisme
 • Big Bang : le deuxième prestige — échange tes Novae contre des Singularités et automatise ta Galaxie
-• 6 défis à récompense permanente et 108 succès
+• 8 défis à récompense permanente et 126 succès
 
 ★ TOUJOURS QUELQUE CHOSE À FAIRE
 • Commandes de la forge : trois objectifs taillés sur ta partie, payés en Novae et en sceaux

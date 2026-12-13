@@ -98,8 +98,13 @@ Application → **Steam Cloud**: byte quota 50 MB, number of files 2000. Enable 
 5. Submit the **store page for review**, then the **build for review** (Valve takes about 3–5 business days each).
 6. Publish the **Coming soon** page (at least 2 weeks before release), then press **Release** on the day.
 
-## Not included (possible later)
-- **Steam achievements** via the Steamworks SDK: Nova Foundry already has in-game achievements that could be mirrored.
-  Not required to sell on Steam. (Steam **leaderboards** are done for Block Quarry and Synth Horde — `steamworks.js`,
-  `electron/steam.cjs` — see `../RELEASE-GUIDE.md` → *Classements*.)
+## Steam achievements (done in the games, to create in Steamworks)
+Each game ships 29–30 Steam achievements (`../shared/achievements.mjs` is the only definition). They mirror states the game
+already saves (career milestones, quests, in-game achievements); the PC shell re-reads the game's own save every few
+seconds and unlocks the matching Steam achievement once — the game code does not know. Without Steam (or without the App ID)
+nothing happens. Nothing is paywalled and none needs an ad. What is left for you, per game: Steamworks → **Stats & Achievements →
+Achievements** → create the rows of `steam/<game>/achievements.md` (API Name **exactly** as written; EN + FR texts; icons
+`steam/<game>/art/achievement-unlocked-256.png` / `achievement-locked-256.png`) → **Publish**. Tick **Steam Achievements** in the
+store features. Regenerate the tables: `node ../../tools/steam-achievements.mjs --write` (from the repository root).
+Steam **leaderboards** are done for Block Quarry and Synth Horde (`steamworks.js`, `electron/steam.cjs`, see `../RELEASE-GUIDE.md` → *Classements*).
 - **Code signing**: not needed for Steam on Windows; the macOS build is ad-hoc signed (Apple notarization optional).
