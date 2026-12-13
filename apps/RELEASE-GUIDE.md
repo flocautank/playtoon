@@ -18,7 +18,7 @@ Detailed guides: Android → `PUBLISHING.md` · Steam → `desktop/STEAM.md` · 
 ---
 
 ## 0. Decisions first (10 minutes)
-- [ ] **Web versions**: keep free / turn Synth Horde into a demo / remove it (see `PRICING.md`). Tell me and I implement it.
+- [ ] **Web versions**: keep free / turn Synth Horde into a demo / remove it (see `PRICING.md`). The demo is implemented behind one switch (`js/web-config.js`, off by default).
 - [ ] **Prices** (suggested in `PRICING.md`): Steam 2.99 / 3.99 / 4.99 US$, Synth Horde mobile 2,99 €.
 - [ ] **Seller status**: selling apps makes you a *trader* under EU law (DSA): the stores ask for your trader details and
       show your contact details (name, address, phone / e-mail) to EU customers on the store page. Many solo developers
