@@ -5,6 +5,7 @@
 // « autour de toi »), Steam n'ayant pas d'écran de classement à ouvrir. Steam absent : rien ne s'affiche.
 import { initShellUI } from '../../shared/shell-ui.js';
 import { t, num, applyI18n } from '../../../js/i18n.js';
+import { check } from '../../shared/ach-check.js';
 
 const $ = id => document.getElementById(id);
 
@@ -21,6 +22,38 @@ export function initDesktop(opts) {
     if (open) { e.stopImmediatePropagation(); (open.querySelector('#pt-lbclose, #pt-cancel, #bq-close')).click(); }
   }, true);
   if (opts.scores) initSteamScores(opts.scores);
+  if (opts.achievements && opts.achievements.length) initSteamAchievements(opts.achievements);
+}
+
+// Succès Steam : copie des états que le jeu enregistre déjà (apps/shared/achievements.mjs). La coquille relit la sauvegarde
+// du jeu en lecture seule toutes les 4 s (et au retour au premier plan), débloque chaque succès une seule fois et ne
+// fait rien si Steam est absent. Le jeu ne sait pas que des succès existent.
+export function initSteamAchievements(list, store = window.localStorage, A = window.ptDesktop && window.ptDesktop.achievements) {
+  if (!A) return null;
+  const done = new Set(), cache = {};
+  const read = key => {
+    let raw = null; try { raw = store.getItem(key); } catch (e) {}
+    if (raw === null) return null;
+    if (!cache[key] || cache[key].raw !== raw) { let v = null; try { v = JSON.parse(raw); } catch (e) {} cache[key] = { raw, v }; }
+    return cache[key].v;
+  };
+  let ok = false, timer = 0;
+  const scan = async () => {
+    if (!ok) return;
+    for (const a of list) {
+      if (done.has(a.api)) continue;
+      let hit = false; try { hit = check([a.key, a.path, a.cond], read(a.key)); } catch (e) {}
+      if (!hit) continue;
+      let r = false; try { r = await A.unlock(a.api); } catch (e) {}
+      if (r) done.add(a.api);
+    }
+  };
+  Promise.resolve(A.status()).then(r => { ok = !!(r && r.ok); }, () => {}).then(() => {
+    if (!ok) return;
+    scan(); timer = setInterval(scan, 4000);
+    window.addEventListener('focus', scan);
+  });
+  return { scan: () => scan(), stop: () => clearInterval(timer), done };
 }
 
 function initSteamScores(boards) {

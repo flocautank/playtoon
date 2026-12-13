@@ -273,6 +273,37 @@ async function bridge(p, pack) {
   await wait(800);
 }
 
+// ---------- succès Steam (PC, les trois jeux) : faux pont window.ptDesktop.achievements ; la sauvegarde du jeu est
+// préremplie avec UN état précis → seul le succès correspondant doit être débloqué, une seule fois ; sans état, aucun.
+const ACH_SEED = {
+  blocks: { key: 'blocparty.career', save: { xp: 0, rank: 0, st: {}, medals: {}, ms: { lines: 1 } }, want: ['LINES_1'] },
+  forge: { key: 'starforge.save.v1', save: null, want: ['FIRST_LIGHT'] },   // sauvegarde complète prise dans la page (voir plus bas)
+  bonk: { key: 'neonbonk.meta.v1', save: { wins: 1, totalKills: 10 }, want: ['FIRST_WIN'] },
+};
+async function achievements(pack, base) {
+  const tag = `${pack.id}/pc/succès`, seed = ACH_SEED[pack.key];
+  for (const seeded of [false, true]) {
+    const ctx = await browser.newContext(VIEWS[VIEWS.length - 1].ctx);
+    await ctx.addInitScript(([key, save, on]) => {
+      window.ptDesktop = { fullscreen: () => Promise.resolve(false), isFullscreen: () => Promise.resolve(false), quit() {}, platform: 'linux',
+        achievements: { status: () => Promise.resolve({ ok: true }), unlock: n => { (window.__ach = window.__ach || []).push(n); return Promise.resolve(true); } } };
+      if (on && save && !localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(save));
+    }, [seed.key, seed.save, seeded]);
+    const p = await ctx.newPage(); p.setDefaultTimeout(20000);
+    const errs = []; p.on('pageerror', e => errs.push('exception : ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console : ' + m.text()); });
+    try {
+      if (seeded && pack.key === 'forge') await p.addInitScript(() => { if (!localStorage.getItem('starforge.save.v1')) localStorage.setItem('starforge.save.v1', JSON.stringify({ v: 1, ach: { tot1000: 1 } })); });
+      await p.goto(base + 'index.html', { waitUntil: 'load' }); await wait(6000);   // une relecture toutes les 4 s
+      const got = await p.evaluate(() => window.__ach || []);
+      const want = seeded ? seed.want : [];
+      if (JSON.stringify(got) !== JSON.stringify(want)) fail(tag, `${seeded ? 'état connu' : 'partie neuve'} : débloqués ${JSON.stringify(got)}, attendus ${JSON.stringify(want)}`);
+      else log(`  ${tag} : ${seeded ? 'état connu → ' + want.join(', ') : 'partie neuve → aucun succès'}`);
+    } catch (e) { fail(tag, 'scénario interrompu : ' + e.message.split('\n')[0]); }
+    for (const e of [...new Set(errs)]) fail(tag, e);
+    await ctx.close();
+  }
+}
+
 for (const pack of packs) {
   const srv = await serve(pack.www);
   const base = `http://127.0.0.1:${srv.address().port}/`;
@@ -308,6 +339,7 @@ for (const pack of packs) {
     await ctx.close();
     await scores(pack, base, v, tag + '/lb');
   }
+  if (pack.kind === 'pc') await achievements(pack, base);
   srv.close();
 }
 await browser.close();
