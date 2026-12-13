@@ -71,6 +71,7 @@ Un bug **bloquant** trouvé en chemin passe avant l'axe de la nuit, quel qu'il s
   ne démarrait plus dans l'appli sans que personne ne le voie. Il faut les `node_modules` dans `apps/<jeu>/` et
   `apps/desktop/` (`npm ci` ; pour `desktop`, `ELECTRON_SKIP_BINARY_DOWNLOAD=1` suffit). La CI le rejoue (job `apps-smoke`
   du workflow Android).
+- Si le lot touche le partage du défi du jour ou la démo web : `node tools/share-smoke.mjs` et `node tools/demo-smoke.mjs` doivent finir par « OK ».
 - Version du jeu augmentée dans `js/version.js` (correctif : 1.x.**y** ; contenu : 1.**x**.0). Nouveau fichier JS →
   l'ajouter à `CORE` dans `sw.js` et monter `CACHE`.
 

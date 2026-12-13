@@ -3618,6 +3618,7 @@ function statsHTML() {
 function renderEnd() {
   paintLb();
   const { surv, cr, newly, killedBy, best, heatRec, firstWin, ot, otRec, hr } = S.endInfo;
+  $('nb-share').classList.toggle('hidden', !(S.daily && S.dailyRes && !S.dailyRes.stale && (navigator.share || navigator.clipboard)));
   $('nb-endless').classList.toggle('hidden', !(S.won && !S.endless && !S.daily) || !!demo());
   // bandeau-affiche : portrait du héros et verdict sur une dalle inclinée (jaune pour une victoire, encre et rose sinon)
   const face = (portraits() || {})[S.ch.id];
@@ -3796,6 +3797,21 @@ document.querySelectorAll('#tab-bonk .nb-lbi').forEach(e => { e.outerHTML = icon
 $('nb-lbdaily').onclick = () => LB.show('daily');
 $('nb-lbmenu').onclick = () => LB.show(null);
 $('nb-lbend').onclick = () => LB.show(S && S.daily ? 'daily' : 'survival');
+// partage du défi du jour (texte seul, sans serveur) : score, temps, héros ; le lien du site ne part que du site
+const siteLink = () => { const n = document.getElementById('nav'); return n && n.dataset.share ? '\n' + n.dataset.share : ''; };   // adresse portée par la page du site (absente d'une appli)
+function shareText() {
+  const r = S.dailyRes, surv = Math.floor(S.t), k = String(S.daily.key);
+  const day = /^\d{8}$/.test(k) ? `${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6)}` : k;
+  return tr('nb.shareTxt', { date: day, res: S.won ? '🏆' : '💀', score: num(r.best || r.score), time: `${Math.floor(surv / 60)}:${String(surv % 60).padStart(2, '0')}`, hero: S.ch.name })
+    + siteLink();
+}
+$('nb-share').onclick = () => {
+  if (!S || !S.dailyRes) return;
+  const txt = shareText();
+  if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => window.ptToast && window.ptToast(tr('nb.shared')), () => {});
+};
+window.__nbShareText = () => S && S.dailyRes ? shareText() : '';
 $('nb-shopjump').onclick = () => { const c = $('nb-menu').querySelector('.card'), h = document.querySelector('#nb-menu .nb-shop-h'); c.scrollTo({ top: c.scrollTop + h.getBoundingClientRect().top - c.getBoundingClientRect().top - 8, behavior: 'smooth' }); };
 // entre deux runs : l'application peut placer une pause publicitaire (plafonnée, voir apps/synth-horde)
 $('nb-again').onclick = () => MON.pause().then(toMenu);

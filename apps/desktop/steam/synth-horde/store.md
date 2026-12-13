@@ -33,7 +33,7 @@ A 3D SURVIVOR THAT MOVES
 
 BUILD A DIFFERENT RUN EVERY TIME
 • 15 weapons, from the Blaster to homing Rockets — each evolves at level 8 with the right tome
-• 12 tomes and over 40 items that stack into wild builds
+• 12 tomes and 39 items that stack into wild builds
 • Shrines, a merchant, a duplicator, elite challenges and flight-case chests to push your luck
 
 A CAST THAT MAKES NOISE
@@ -64,7 +64,7 @@ UN SURVIVOR EN 3D QUI BOUGE
 
 UNE RUN DIFFÉRENTE À CHAQUE FOIS
 • 15 armes, du Blaster aux Roquettes à tête chercheuse — chacune évolue au niveau 8 avec le bon tome
-• 12 tomes et plus de 40 objets qui se combinent en builds improbables
+• 12 tomes et 39 objets qui se combinent en builds improbables
 • Sanctuaires, marchand, duplicateur, défis d'élites et coffres en flight-case pour tenter ta chance
 
 UNE DISTRIBUTION QUI FAIT DU BRUIT
