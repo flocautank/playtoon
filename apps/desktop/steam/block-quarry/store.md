@@ -14,7 +14,7 @@ Graphics: `art/` (every Steamworks size) · Screenshots: `screenshots/en/*.png` 
 ## Short description (≤ 300 characters)
 EN: `Drag colorful pieces onto an 8×8 grid, clear rows and columns, chain combos. 150 Adventure levels in 15 chapters with gems, hard stones, frost, colour veins and geodes, a Quarry Log of ranks and weekly missions, a daily challenge and themes earned by rank. A calm, fair block puzzle — no ads.`
 
-FR: `Glisse des pièces sur une grille 8×8, complète lignes et colonnes, enchaîne les combos. 150 niveaux en 15 chapitres avec gemmes, pierres dures, givre, filons et géodes, un Carnet du carrier (grades, missions de la semaine, médailles), un défi du jour et des thèmes gagnés par grade. Sans pub ni achat.`
+FR: `Glisse des pièces sur une grille 8×8, complète lignes et colonnes, enchaîne les combos. 150 niveaux en 15 chapitres avec gemmes, pierres dures, givre, filons et géodes, un Carnet du carrier (grades, missions, médailles), un défi du jour et des thèmes gagnés par grade. Sans pub ni achat.`
 
 ## About this game
 ### EN
