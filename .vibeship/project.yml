@@ -1,6 +1,6 @@
 # Managed by Vibeship — https://github.com/flocautank/vibeship (schema vibeship/v1)
 schema: vibeship/v1
-updated: '2026-12-13'
+updated: '2026-12-14'
 products:
 - id: block-quarry
   name: Block Quarry
