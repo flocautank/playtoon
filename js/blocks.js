@@ -56,7 +56,7 @@ if (!THEME.owned.includes('quarry')) { THEME.owned.unshift('quarry'); if (THEME.
 const saveTheme = () => { try { localStorage.setItem('blocparty.themes', JSON.stringify(THEME)); } catch (e) {} };
 const curTheme = () => THEMES.find(t => t.id === THEME.cur) || THEMES[0];
 const tc = c => { const i = COLORS.indexOf(c); return i >= 0 ? curTheme().pal[i] : c; };
-const LEVELS = 150;   // 15 chapitres de 10 ; la géode (gemmes + givre dans un même niveau) arrive au chapitre 9 (niveau 81) ; le givre arrive au chapitre 5 (niveau 41), les veines de couleur au chapitre 7 (niveau 61)
+const LEVELS = 160;   // 16 chapitres de 10 ; la géode (gemmes + givre dans un même niveau) arrive au chapitre 9 (niveau 81) ; le givre arrive au chapitre 5 (niveau 41), les veines de couleur au chapitre 7 (niveau 61)
 const ICE_LVL = 41;
 const VEIN_LVL = 61;
 const GEODE_LVL = 81;
@@ -156,6 +156,7 @@ const MEDAL_MOTIF = [
   '<path d="M20 8l10 12-10 12-10-12z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20h20M20 8v24M15 14l10 12M25 14L15 26" fill="none" stroke-width="1.4" stroke-linejoin="round"/>',   // veine de platine : diamant taillé
   '<path d="M20 8.500l9.500 5.500v12L20 31.500 10.500 26V14z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 14l5.500 9.500h-11z" fill="none" stroke-width="1.800" stroke-linejoin="round"/>',   // veine de titane : écrou hexagonal et pointe
   '<circle cx="20" cy="20" r="11" fill="none" stroke-width="2.2"/><circle cx="20" cy="20" r="5" fill="none" stroke-width="1.8"/><path d="M20 9v6M20 25v6M9 20h6M25 20h6" fill="none" stroke-width="1.6" stroke-linecap="round"/>',   // veine de cobalt : cible et ses repères
+  '<path d="M20 8l11 6.500v13L20 34 9 27.500v-13z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 14l5.500 3.300v6.400L20 27l-5.500-3.300v-6.400z" fill="none" stroke-width="1.800" stroke-linejoin="round"/><circle cx="20" cy="20.500" r="1.600"/>',   // veine de nickel : hexagone dans l'hexagone
 ];
 function medalSVG(c, on, cls = 'bp-mdi') {
   const id = 'bqm' + c + (on ? 'a' : 'b'), m = MEDAL_MOTIF[c % MEDAL_MOTIF.length];
@@ -526,8 +527,8 @@ function genMix(n) {
   const moves = L0.goal.moves + Math.round(gemsN * 1.6) + 2;
   return { board: L0.board, gems, ice: L0.ice, goal: { type: 'mix', gems: gemsN, ice: L0.ice.size, target: 0, moves } };
 }
-// chapitres 11–15 (niveaux 101+) : mêmes mécaniques que la fin du jeu, 7 % de coups en moins (9 % au chapitre 12, 11 % au chapitre 13, 13 % au chapitre 14, 15 % au chapitre 15)
-function genLevel(n) { const L0 = genLevel0(n); if (n > 100) L0.goal.moves = Math.round(L0.goal.moves * (n > 140 ? 0.85 : n > 130 ? 0.87 : n > 120 ? 0.89 : n > 110 ? 0.91 : 0.93)); return L0; }
+// chapitres 11–16 (niveaux 101+) : mêmes mécaniques que la fin du jeu, 7 % de coups en moins (9 % au chapitre 12, 11 % au chapitre 13, 13 % au chapitre 14, 15 % au chapitre 15, 17 % au chapitre 16)
+function genLevel(n) { const L0 = genLevel0(n); if (n > 100) L0.goal.moves = Math.round(L0.goal.moves * (n > 150 ? 0.83 : n > 140 ? 0.85 : n > 130 ? 0.87 : n > 120 ? 0.89 : n > 110 ? 0.91 : 0.93)); return L0; }
 function genLevel0(n) {
   if (levelType(n) === 'mix') return genMix(n);
   if (levelType(n) === 'ice') return genIce(n);
@@ -767,7 +768,7 @@ function checkMedals() {
 // de quoi viser au-delà du dernier grade. Pièces et XP seulement, rien qui se règle contre de l'argent.
 const MS_FAM = [['lines', [250, 1500, 6000, 25000], s => s.lines], ['pieces', [800, 5000, 20000, 80000], s => s.pieces], ['games', [10, 60, 250, 1000], s => s.games],
   ['combo', [6, 9, 12, 15], s => s.combo], ['clears', [1, 10, 50, 200], s => s.clears], ['days', [3, 10, 30, 100], s => s.days], ['streak', [3, 7, 14, 30], s => s.streak], ['best', [2500, 8000, 20000, 50000], s => S.best],
-  ['stars', [30, 100, 200, 330], () => Object.values(ADV.stars).reduce((x, y) => x + y, 0)]];   // étoiles d'Aventure (1.25.1) : 450 au total, le fil des chapitres 9 à 12
+  ['stars', [30, 100, 200, 330], () => Object.values(ADV.stars).reduce((x, y) => x + y, 0)]];   // étoiles d'Aventure (1.25.1) : 480 au total, le fil des chapitres 9 à 12
 const MS_COINS = [30, 60, 100, 200], MS_XP = [20, 40, 80, 150];
 function checkMilestones() {
   if (!CAR.ms) CAR.ms = {};
