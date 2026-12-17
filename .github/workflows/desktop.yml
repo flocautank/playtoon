@@ -92,7 +92,7 @@ jobs:
         with:
           name: desktop-${{ matrix.name }}
           path: apps/desktop/out/*.tar.gz
-          retention-days: 30
+          retention-days: 3
 
   steam:
     if: github.event_name == 'workflow_dispatch' && inputs.steam_upload

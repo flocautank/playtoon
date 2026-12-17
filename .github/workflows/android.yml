@@ -97,14 +97,14 @@ jobs:
         with:
           name: ${{ matrix.app }}-${{ env.VERSION_NAME }}-${{ github.run_number }}-debug-apk
           path: apps/${{ matrix.app }}/android/app/build/outputs/apk/debug/*.apk
-          retention-days: 30
+          retention-days: 7
 
       - uses: actions/upload-artifact@v4
         if: env.UPLOAD_KEYSTORE_PATH != ''
         with:
           name: ${{ matrix.app }}-${{ env.VERSION_NAME }}-${{ github.run_number }}-release-aab
           path: apps/${{ matrix.app }}/android/app/build/outputs/bundle/release/*.aab
-          retention-days: 90
+          retention-days: 30
 
       # le chemin « Play Jeux déclaré » n'est pris que quand le propriétaire a créé ses classements : on le vérifie
       # dès maintenant avec un identifiant FACTICE (fusion du manifeste et compilation seulement, rien n'est publié)
@@ -178,7 +178,7 @@ jobs:
           path: |
             launch.png
             logcat.txt
-          retention-days: 14
+          retention-days: 2
 
   # Les trois applis (www/ mobile et dossier chargé par Electron) dans Chromium headless, téléphone et PC : le jeu
   # démarre sans erreur, se joue, la coquille s'ouvre, le pont natif absent est toléré, aucun autre jeu ne fuit.
