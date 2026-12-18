@@ -78,9 +78,8 @@ jobs:
             if [ $code -ne 124 ]; then echo "::error::$d s'est arrêté (code $code)"; cat run-$d.log; exit 1; fi
             echo "$d : démarre et reste ouvert"
           done
-          # classements : steamworks.js présent hors de l'archive pour BQ et SH, absent de Nova Foundry
-          for d in block-quarry synth-horde; do test -f dist/$d/linux-unpacked/resources/app.asar.unpacked/steamworks/dist/linux64/libsteam_api.so || { echo "::error::$d : steamworks absent"; exit 1; }; done
-          if [ -e dist/nova-foundry/linux-unpacked/resources/app.asar.unpacked/steamworks ]; then echo "::error::Nova Foundry ne doit pas embarquer Steamworks"; exit 1; fi
+          # steamworks.js présent hors de l'archive pour les trois jeux : classements (BQ, SH) et succès Steam (les trois)
+          for d in block-quarry nova-foundry synth-horde; do test -f dist/$d/linux-unpacked/resources/app.asar.unpacked/steamworks/dist/linux64/libsteam_api.so || { echo "::error::$d : steamworks absent"; exit 1; }; done
           grep -h "Steam indisponible" run-block-quarry.log run-synth-horde.log || true
       # archive tar : garde les droits d'exécution et les liens symboliques (indispensables à l'app macOS et au binaire Linux)
       - name: Archives
@@ -88,7 +87,9 @@ jobs:
           mkdir -p out
           for g in block-quarry nova-foundry synth-horde; do tar -czf out/$g-${{ matrix.name }}.tar.gz -C dist/$g/${{ matrix.dir }} .; done
           ls -la out
+      # artefacts de ~1 Go au total : envoyés seulement à la demande (utiles pour Steam), pas à chaque push (quota du compte)
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: desktop-${{ matrix.name }}
           path: apps/desktop/out/*.tar.gz
