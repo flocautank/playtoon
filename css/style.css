@@ -683,6 +683,17 @@ body[data-tab=blocks] .pt-toasts{bottom:auto;top:calc(env(safe-area-inset-top, 0
 .bp-calg i.s1{background:rgba(255,210,77,.15);color:#f3e3c6}.bp-calg i.s2{background:rgba(255,210,77,.28);color:#fff}.bp-calg i.s3{background:rgba(255,170,60,.45);color:#fff}
 .bp-calg i.today{outline:2px solid #ffd24d}.bp-calg i.fut{opacity:.4}
 #bp-dstars{font-size:34px;margin:0}
+/* fin de partie : « Rejouer » et « Modes » restent à l'écran quand la carte défile ; défi du jour sur deux colonnes en fenêtre large et basse */
+#bp-over .card>.row{position:sticky;bottom:-22px;z-index:2;flex-shrink:0;margin:0 -8px -10px;padding:8px 8px 10px;background:linear-gradient(rgba(44,33,26,0),#2c211a 9px)}
+@media (min-width:700px) and (max-height:900px){
+  #bp-over.daily .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-content:start;max-width:680px}
+  #bp-over.daily .card>*{grid-column:1;min-width:0}
+  #bp-over.daily .card>h2{grid-column:1/-1;justify-self:center}
+  #bp-over.daily .card>.row{grid-column:1/-1}
+  #bp-over.daily .card>#bp-dstars{grid-column:2;grid-row:2}
+  #bp-over.daily .card>#bp-cal{grid-column:2;grid-row:3/span 4;align-self:start;width:100%}
+  #bp-over.daily .card>#bp-dnext{grid-column:2;grid-row:7}
+}
 
 /* ---------- Nova Foundry 1.6 : moins « propre ». Grain de papier, filets tracés à la main (légèrement tremblés), gravures
    au trait à la place des emoji (js/clicker.js : ENG, constGlyph), sceau de cire pour la Supernova, confirmation sur papier */

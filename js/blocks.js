@@ -1068,6 +1068,7 @@ function gameOver() {
     top.innerHTML = TOP.map((e, i) => `<li class="${i === S.myRank ? 'me' : ''}">${num(e.s)} <span class="muted">· ${e.d}</span></li>`).join('');
   } else if (S.mode === 'daily') $('bp-newbest').textContent = t('bp.dailyEnd', { date: todayLabel(), best: num(DAILY.best), n: DAILY.streak });
   const dl = S.mode === 'daily', ds = dailyStars(DAILY.best);
+  $('bp-over').classList.toggle('daily', dl);
   $('bp-dstars').classList.toggle('hidden', !dl); $('bp-cal').classList.toggle('hidden', !dl); $('bp-share').classList.toggle('hidden', !dl || !(navigator.share || navigator.clipboard));
   if (dl) { $('bp-dstars').innerHTML = [1, 2, 3].map(k => k <= ds ? '★' : '<i>★</i>').join(''); $('bp-cal').innerHTML = calendarHTML(); }
   else $('bp-newbest').textContent = S.score >= S.best && S.score > 0 ? t('bp.newRecord') : S.score > 0 && S.best - S.score <= S.best * 0.15 ? t('bp.nearBest', { n: num(S.best - S.score) }) : t('bp.record', { n: num(S.best) });
