@@ -1,6 +1,6 @@
 # Managed by Vibeship — https://github.com/flocautank/vibeship (schema vibeship/v1)
 schema: vibeship/v1
-updated: '2026-12-15'
+updated: '2026-12-22'
 products:
 - id: block-quarry
   name: Block Quarry
@@ -84,7 +84,7 @@ products:
   - ios
   - steam
   - web
-  version: 1.31.0
+  version: 1.31.1
   stage: ready-to-ship
   summary: Synthwave 3D survivor-like with 9 heroes, 15 weapons, three stages, bosses and procedural music.
   monetization:
@@ -109,4 +109,4 @@ products:
   todo:
   - Mesurer les performances sur Android d'entrée de gamme et Steam Deck (appareil réel)
   next_human_action: 'Créer le compte Google Play Console et trancher la démo web : basculer synthHordeDemo dans js/web-config.js (voir MORNING.md)'
-  last_activity: '2026-12-13'
+  last_activity: '2026-12-22'
