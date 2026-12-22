@@ -559,6 +559,20 @@ body[data-tab=blocks] .pt-toasts{bottom:auto;top:calc(env(safe-area-inset-top, 0
   #nb-root .nb-choice .ic{font-size:26px}
   #nb-root .nb-choice b{font-size:18px}#nb-root .nb-choice p{font-size:14px}
 }
+/* paysage bas (téléphone 640×360, 740×360) : Relancer, Bannir et Passer restent à l'écran, les cartes défilent au besoin */
+@media (max-height:420px) and (orientation:landscape){
+  #nb-root #nb-levelup .card>h2,#nb-root #nb-levelup .nb-lvsub,#nb-root #nb-levelup .nb-lvbtns,#nb-root #nb-leave{flex-shrink:0}
+  #nb-root #nb-levelup h2{font-size:24px}
+  #nb-root #nb-levelup .nb-lvsub{font-size:13px}
+  #nb-root #nb-choices{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 8px}
+  #nb-root #nb-choices .nb-choice{padding:6px 10px 8px;gap:3px}
+  #nb-root #nb-choices .nb-choice svg.nbi{width:28px;height:28px}
+  #nb-root #nb-choices .nb-choice b{font-size:16px}
+  #nb-root #nb-choices .nb-choice p{font-size:13px}
+  #nb-root #nb-choices .nb-key{display:none}
+  #nb-root #nb-choices .nb-syn{font-size:12px;padding:2px 7px;margin-top:2px;transform:none}
+  #nb-root #nb-choices .nb-slotn{position:static;font-size:11px}
+}
 #nb-root .nb-choice.r-rare .tag{background:#1866d8}#nb-root .nb-choice.r-epic .tag{background:#8a2be2}#nb-root .nb-choice.r-legend .tag{background:var(--pink)}
 #nb-root .nb-hp span{position:static;font-size:inherit;line-height:inherit;text-align:left;inset:auto}
 #nb-root .nb-choices:not(.locked) .nb-choice{opacity:1}
