@@ -998,10 +998,12 @@ await shot(m, 'm-bonk-pause');
   await p.evaluate(() => document.getElementById('nb-start').click()); await p.waitForTimeout(2500);
   const r = await p.evaluate(async () => {
     const N = window.__nb, out = { start: N.S.state };
-    window.dispatchEvent(new Event('blur')); out.blur = N.S.state;
+    // la libération du pointeur est asynchrone (lente en headless) : reprendre avant son évènement remettrait en pause
+    const unlocked = async () => { for (let i = 0; i < 50 && document.pointerLockElement; i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 300)); };
+    window.dispatchEvent(new Event('blur')); out.blur = N.S.state; await unlocked();
     document.getElementById('nb-resume').click(); await new Promise(r => setTimeout(r, 600)); out.resumed = N.S.state;
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
-    document.dispatchEvent(new Event('visibilitychange')); out.hidden = N.S.state;
+    document.dispatchEvent(new Event('visibilitychange')); out.hidden = N.S.state; await unlocked();
     document.getElementById('nb-resume').click(); await new Promise(r => setTimeout(r, 600));
     const cb = document.getElementById('nb-autopause'); cb.checked = false; cb.dispatchEvent(new Event('change'));
     document.dispatchEvent(new Event('visibilitychange')); out.off = N.S.state;
