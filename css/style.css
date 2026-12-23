@@ -818,6 +818,8 @@ body[data-tab=blocks] #pt-cancel{background:url("data:image/svg+xml,%3Csvg xmlns
 #tab-blocks .bp-boost .bl small::before{content:'';display:inline-block;width:9px;height:9px;border:2px solid currentColor;border-radius:50%;margin-right:3px;vertical-align:-1px}
 #tab-blocks .bp-boost button.on{color:#fff8ea}
 @media (max-width:420px){#tab-blocks .bp-boost{gap:4px}#tab-blocks .bp-boost button{padding:4px 7px 4px 5px;gap:4px}#tab-blocks .bp-boost button svg{width:24px;height:24px}#tab-blocks .bp-boost .bl em{font-size:10px}.bp-coins{padding:6px 8px;min-width:0}}
+/* téléphone étroit (360 px) : la barre des boosters débordait des deux côtés (solde et roue des réglages coupés) dès que le solde grandissait */
+@media (max-width:380px){#tab-blocks .bp-boost{gap:3px}#tab-blocks .bp-boost button{padding:4px 4px 4px 3px;gap:3px}#tab-blocks .bp-boost button svg{width:20px;height:20px}#tab-blocks .bp-boost .bl em{letter-spacing:.01em}#tab-blocks .bp-coins{padding:6px 4px}#tab-blocks #bq-gear{min-width:44px;padding:4px}#tab-blocks #bq-gear svg{width:24px;height:24px}}
 /* ---------- Synth Horde 1.15 : icônes dessinées (js/bonk-icons.js) */
 #nb-root svg.nbi{width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;overflow:visible}
 #nb-root .nb-slot svg.nbi,#nb-root #nb-weapons svg.nbi,#nb-root #nb-tomes svg.nbi,#nb-root #nb-items svg.nbi{width:26px;height:26px;vertical-align:middle}
