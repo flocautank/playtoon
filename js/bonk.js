@@ -3907,6 +3907,8 @@ window.GAMES.bonk = {
     }
     requestAnimationFrame(() => { onResize(); clock.getDelta(); frame(); });
   },
+  // appli : le 🌐 des réglages de la coquille détonne avec l'habillage, le libellé « Langue » suffit
+  onSettings(open) { if (open) for (const sp of document.querySelectorAll('#bq-settings .bq-row > span')) { const n = sp.firstChild; if (n && n.nodeType === 3 && n.nodeValue.includes('🌐')) n.nodeValue = ''; } },
   // bouton retour Android : pause en pleine run ; le choix de niveau attend une réponse
   onBack() {
     if (!S) return false;
