@@ -1166,3 +1166,10 @@ body[data-tab=forge] .pt-toasts div{background:rgba(11,16,40,.96);border:1px sol
 #tab-blocks .bp-lv.gold:not(.lock):not(.cur){box-shadow:inset 0 0 0 2px rgba(255,214,90,.7),inset 0 -3px 0 rgba(0,0,0,.4)}
 #tab-blocks .bp-lv.gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 52%,rgba(255,226,122,.75) 53.5%,rgba(233,192,63,.9) 56%,transparent 58%),linear-gradient(118deg,transparent 70%,rgba(255,226,122,.45) 71%,transparent 73%);opacity:.8}
 #tab-blocks .bp-lv.gold.lock::after{opacity:.3}
+/* Modes de jeu : les règles de l'Aventure repliées derrière une étiquette de bois, la carte garde la place */
+.bp-rules summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;cursor:pointer;list-style:none;font:800 14px 'BQ Label',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffe0a3;background:linear-gradient(180deg,#4a3828,#2e2219);box-shadow:inset 0 2px 0 rgba(255,235,200,.18),inset 0 -3px 0 rgba(0,0,0,.35);clip-path:polygon(1.5% 9%,7% 0,48% 4%,94% 0,100% 15%,98.6% 62%,100% 91%,92% 100%,46% 95%,5% 100%,0 83%,1.2% 38%)}
+.bp-rules summary::-webkit-details-marker{display:none}
+.bp-rules summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.bp-rules[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.bp-rules summary:focus-visible{outline:2px solid #ffc56b;outline-offset:-4px}
+.bp-rules p{margin:8px 0 0}
