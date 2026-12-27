@@ -3425,13 +3425,13 @@ function pollPad(dt) {
   PAD.prev = gp.buttons.map(x => x.pressed);
 }
 // ---- navigation des menus à la manette (focus spatial dans l'écran ouvert)
-const PAD_OV = ['pt-lb', 'nb-second', 'nb-quests', 'nb-pause', 'nb-end', 'nb-menu'];   // pt-lb : classement Steam (version PC)
-const PAD_DEF = { 'pt-lb': 'pt-lbclose', 'nb-second': 'nb-secondyes', 'nb-quests': 'nb-qclose', 'nb-pause': 'nb-resume', 'nb-end': 'nb-replay', 'nb-menu': 'nb-start' };
+const PAD_OV = ['pt-lb', 'bq-settings', 'nb-second', 'nb-quests', 'nb-pause', 'nb-end', 'nb-menu'];   // pt-lb : classement Steam (version PC) ; bq-settings : réglages de l'appli
+const PAD_DEF = { 'pt-lb': 'pt-lbclose', 'bq-settings': 'bq-close', 'nb-second': 'nb-secondyes', 'nb-quests': 'nb-qclose', 'nb-pause': 'nb-resume', 'nb-end': 'nb-replay', 'nb-menu': 'nb-start' };
 function padOverlay() { for (const id of PAD_OV) { const o = $(id); if (o && !o.classList.contains('hidden')) return o; } return null; }
-function padItems(ov) { return [...ov.querySelectorAll('button, input')].filter(e => !e.disabled && e.offsetParent !== null && e.getClientRects().length); }
+function padItems(ov) { return [...ov.querySelectorAll(ov.id === 'bq-settings' ? 'button, input, select' : 'button, input')].filter(e => !e.disabled && e.offsetParent !== null && e.getClientRects().length); }
 const rc = e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 function padFocus(e) {
-  document.querySelectorAll('#nb-root .nb-pf, #pt-lb .nb-pf').forEach(x => x.classList.remove('nb-pf'));
+  document.querySelectorAll('#nb-root .nb-pf, #pt-lb .nb-pf, #bq-settings .nb-pf').forEach(x => x.classList.remove('nb-pf'));
   PAD.foc = e; if (!e) return;
   e.classList.add('nb-pf');
   try { e.focus({ preventScroll: true }); } catch (x) {}
@@ -3468,8 +3468,8 @@ function padMenu(ov, gp, b, hit, ax, dt) {
       if (best) { padFocus(best); sfx('xp', 0.7); }
     }
   }
-  if (hit(0) && f.type !== 'range') { PAD.fc = rc(f); PAD.fi = items.indexOf(f); PAD.fn = items.length; f.click(); }
-  if (hit(1)) { const back = [...ov.querySelectorAll('[data-back]')].find(e => e.offsetParent !== null); if (back) back.click(); }
+  if (hit(0) && f.type !== 'range') { PAD.fc = rc(f); PAD.fi = items.indexOf(f); PAD.fn = items.length; if (f.tagName === 'SELECT') { f.selectedIndex = (f.selectedIndex + 1) % f.options.length; f.dispatchEvent(new Event('change')); } else f.click(); }
+  if (hit(1)) { const back = [...ov.querySelectorAll('[data-back], #bq-close')].find(e => e.offsetParent !== null); if (back) back.click(); }
 }
 function padMark() { document.querySelectorAll('#nb-choices .nb-choice').forEach((c, i) => c.classList.toggle('pad', PAD.known && i === PAD.sel)); }
 window.addEventListener('gamepadconnected', () => { PAD.known = false; });
