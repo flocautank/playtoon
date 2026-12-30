@@ -1812,8 +1812,12 @@ function kbSync() {   // aligne la pièce en main (ou la visée de l'outil) sur 
   if (S.drag && S.drag.kb) { const d = S.drag; d.x = L.bx + KB.gx * L.cs + d.ox; d.y = L.by + KB.gy * L.cs + d.oy; }
   else if (tool) hover = { x: L.bx + (KB.gx + 0.5) * L.cs, y: L.by + (KB.gy + 0.5) * L.cs };
 }
+// le clavier prend la main sur le plateau : un bouton cliqué à la souris garde sinon le focus, et Entrée le
+// réactivait (Réglages rouverts, booster annulé) au lieu de poser la pièce
+function kbFocusBoard() { const a = document.activeElement; if (a && a.tagName === 'BUTTON') a.blur(); }
 function kbPick(i) {
   const p = S.tray[i]; if (!p) return;
+  kbFocusBoard();
   if (S.drag && S.drag.kb && S.drag.idx === i) { S.drag = null; SFX.back(); return; }   // même touche : on la repose
   tool = null; S.aim = null; paintBoost(); dropTips();
   const r = slotRect(i);
@@ -1842,7 +1846,7 @@ window.addEventListener('keydown', e => {
   const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
   const hand = S.drag && S.drag.kb ? S.tray[S.drag.idx] : null;
   if (dir && (hand || tool)) {
-    e.preventDefault();
+    e.preventDefault(); kbFocusBoard();
     const w = hand ? hand.w : 1, h = hand ? hand.h : 1;
     KB.gx = Math.max(0, Math.min(N - w, KB.gx + dir[0])); KB.gy = Math.max(0, Math.min(N - h, KB.gy + dir[1]));
     kbSync(); SFX.snap(); return;
