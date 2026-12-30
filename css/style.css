@@ -1118,7 +1118,7 @@ body[data-tab=blocks] #bq-settings .card h2{font-family:'BQ Display',system-ui,s
 body[data-tab=forge] #bq-settings .card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='3' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Crect x='8' y='8' width='384' height='284' fill='%23ead9b0' filter='url%28%23r%29'/%3E%3C/svg%3E") center/100% 100% no-repeat;border:none;box-shadow:none;border-radius:0;color:#2a1d0c;padding:34px 34px 28px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));font-family:'NF Text',Georgia,serif;max-width:380px}
 body[data-tab=forge] #bq-settings .card h2{font:400 28px 'NF Title',Georgia,serif;color:#5a1712;letter-spacing:.02em;border-bottom:1px solid rgba(90,23,18,.35);padding-bottom:4px;margin-bottom:2px}
 body[data-tab=forge] #bq-settings .bq-row{font:400 17px 'NF Text',Georgia,serif;color:#2a1d0c;border-bottom:1px dashed rgba(107,82,34,.35);padding:4px 0 7px}
-body[data-tab=forge] #bq-settings input[type=checkbox]{accent-color:#8e1d17;width:20px;height:20px}
+body[data-tab=forge] #bq-settings input[type=checkbox]{color-scheme:light;accent-color:#8e1d17;width:20px;height:20px}
 body[data-tab=forge] #bq-settings select{background:transparent;color:#2a1d0c;border:1px solid #6b5222;border-radius:0;font:400 16px 'NF Text',Georgia,serif;padding:3px 6px}
 body[data-tab=forge] #bq-settings .bq-link{color:#5a1712;font:italic 400 15px 'NF Text',Georgia,serif}
 body[data-tab=forge] #bq-settings .muted{color:#6b5a3a;font:400 14px 'NF Num',Georgia,serif}

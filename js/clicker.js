@@ -1270,8 +1270,10 @@ window.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || (document.body.dataset.tab && document.body.dataset.tab !== 'forge')) return;
   const tg = e.target, tag = tg && tg.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   const intro = $('sf-intro'); if (intro && !intro.classList.contains('hidden')) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('sf-intro-ok').click(); } return; }
+  // fenêtre ouverte (dont Réglages de l'appli, hors de #tab-forge) : ni étoile, ni onglets, ni « tout acheter » derrière
+  if (document.querySelector('#tab-forge .overlay:not(.hidden), #pt-modal:not(.hidden), #bq-settings:not(.hidden)')) return;
   if (e.key === ' ' || e.key === 'Enter') {
-    if (tag === 'BUTTON' || tag === 'A' || document.querySelector('#tab-forge .overlay:not(.hidden), #pt-modal:not(.hidden)')) return;   // le bouton ou la fenêtre ouverte garde la touche
+    if (tag === 'BUTTON' || tag === 'A') return;   // le bouton focalisé garde la touche
     e.preventDefault();
     const now = performance.now(); if (e.repeat && (!HOLD || now - keyClk < 160)) return; keyClk = now;
     clickStar(cw / 2, ch / 2);
