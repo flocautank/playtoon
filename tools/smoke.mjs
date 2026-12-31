@@ -139,6 +139,13 @@ await page.click('[data-tool=shuffle]'); await page.waitForTimeout(200); await s
     D.last = u(1); D.streak = 0; B.dailyPlayed();            // série brisée puis relancée : la meilleure reste
     return { k1, gain: c1 - c0, again: c2 - c1, best: B.CAR.st.streak, cur: D.streak };
   });
+  // grille de la veille finie après minuit UTC : la série ne doit pas valider la nouvelle journée
+  const night = await page.evaluate(() => {
+    const B = window.__bp, D = B.DAILY, u = d => { const x = new Date(Date.now() - d * 864e5); return x.getUTCFullYear() * 10000 + (x.getUTCMonth() + 1) * 100 + x.getUTCDate(); };
+    const keep = B.S.dday; B.S.dday = u(1); D.last = u(1); D.streak = 4; B.dailyPlayed();
+    const out = { streak: D.streak, moved: D.last !== u(1) }; B.S.dday = keep; return out;
+  });
+  if (night.streak !== 4 || night.moved) errs.push('[desktop] défi de la veille fini après minuit : ' + JSON.stringify(night));
   log('jalons de série :', JSON.stringify(r));
   if (r.k1 !== 1 || r.gain < 30 || r.again !== 0 || r.best !== 3) errs.push('[desktop] jalons de série du défi : ' + JSON.stringify(r));
 }

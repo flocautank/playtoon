@@ -629,6 +629,8 @@ function advResult(win) {
 const dayKey = (d = new Date()) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 const uKey = (d = new Date()) => d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
 const todayLabel = () => date(new Date(), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+// jour de la grille (et non d'aujourd'hui) : une partie finie après minuit UTC reste le défi de la veille
+const gridLabel = () => date(new Date(Date.UTC(Math.floor(DAILY.day / 10000), Math.floor(DAILY.day / 100) % 100 - 1, DAILY.day % 100)), { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const nextDaily = () => { const s = Math.max(60, Math.ceil((864e5 - Date.now() % 864e5) / 1000)); return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}`; };   // HH:MM jusqu'à minuit UTC
 let DAILY = { day: 0, best: 0, streak: 0, last: 0 };
 DAILY = mergeSane(DAILY, lsJSON('blocparty.daily'));
@@ -668,14 +670,16 @@ function calendarHTML() {
 }
 const siteLink = () => { const n = document.getElementById('nav'); return n && n.dataset.share ? '\n' + n.dataset.share : ''; };   // adresse portée par la page du site (absente d'une appli)
 function shareDaily() {
-  const st = dailyStars(DAILY.best), txt = t('bp.shareTxt', { date: todayLabel(), stars: '★'.repeat(st) + '☆'.repeat(3 - st), score: num(DAILY.best), n: DAILY.streak }) + siteLink();   // le lien du site seulement depuis le site : une appli ne renvoie jamais vers lui
+  const st = dailyStars(DAILY.best), txt = t('bp.shareTxt', { date: gridLabel(), stars: '★'.repeat(st) + '☆'.repeat(3 - st), score: num(DAILY.best), n: DAILY.streak }) + siteLink();   // le lien du site seulement depuis le site : une appli ne renvoie jamais vers lui
   if (navigator.share) navigator.share({ text: txt }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => window.ptToast && window.ptToast(t('bp.shared')), () => {});
 }
-// premier coup du jour dans le défi : c'est lui qui fait avancer la série
+// premier coup dans le défi d'un jour : c'est lui qui fait avancer la série. Le jour est celui de la grille jouée : finir
+// après minuit UTC la grille de la veille ne valide pas la nouvelle journée.
 function dailyPlayed() {
-  const today = uKey(); if (DAILY.last >= today) return;   // ≥ : journée déjà comptée (migration UTC, horloge revenue en arrière)
-  DAILY.streak = DAILY.last === uKey(new Date(Date.now() - 864e5)) ? DAILY.streak + 1 : 1; DAILY.last = today; saveDaily(); stat('days'); stat('streak', DAILY.streak, true); track('daily');
+  const day = S.dday || uKey(); if (DAILY.last >= day) return;   // ≥ : journée déjà comptée (migration UTC, horloge revenue en arrière)
+  const eve = uKey(new Date(Date.UTC(Math.floor(day / 10000), Math.floor(day / 100) % 100 - 1, day % 100 - 1)));
+  DAILY.streak = DAILY.last === eve ? DAILY.streak + 1 : 1; DAILY.last = day; saveDaily(); stat('days'); stat('streak', DAILY.streak, true); track('daily');
 }
 const saveDaily = () => { try { localStorage.setItem('blocparty.daily', JSON.stringify(DAILY)); } catch (e) {} };
 // ---------- Carnet du carrier (1.9.0) : grade de carrière, missions de la semaine, médailles de chapitre, statistiques.
@@ -1066,7 +1070,7 @@ function gameOver() {
   if (S.mode === 'chrono') {
     $('bp-newbest').textContent = S.myRank === 0 ? t('bp.bestChrono') : S.myRank > 0 ? t('bp.rank', { n: S.myRank + 1 }) : S.score ? t('bp.outTop') : t('bp.noPoints');
     top.innerHTML = TOP.map((e, i) => `<li class="${i === S.myRank ? 'me' : ''}">${num(e.s)} <span class="muted">· ${e.d}</span></li>`).join('');
-  } else if (S.mode === 'daily') $('bp-newbest').textContent = t('bp.dailyEnd', { date: todayLabel(), best: num(DAILY.best), n: DAILY.streak });
+  } else if (S.mode === 'daily') $('bp-newbest').textContent = t('bp.dailyEnd', { date: gridLabel(), best: num(DAILY.best), n: DAILY.streak });
   const dl = S.mode === 'daily', ds = dailyStars(DAILY.best);
   $('bp-over').classList.toggle('daily', dl);
   $('bp-dstars').classList.toggle('hidden', !dl); $('bp-cal').classList.toggle('hidden', !dl); $('bp-share').classList.toggle('hidden', !dl || !(navigator.share || navigator.clipboard));
@@ -1076,7 +1080,7 @@ function gameOver() {
   $('bp-cont').textContent = t('bp.contBooster', { n: contCost() });
   $('bp-vidcont').classList.toggle('hidden', S.mode === 'chrono' || S.vidCont || !MON.canReward());
   if (!S.counted) { S.counted = true; stat('games'); } saveCar(); checkMilestones(); $('bp-xpo').innerHTML = xpLine(); paintCarBtn();
-  $('bp-dnext').classList.toggle('hidden', !dl); if (dl) $('bp-dnext').textContent = t('bp.dailyNext', { t: nextDaily() });
+  const next = dl && S.dday === uKey(); $('bp-dnext').classList.toggle('hidden', !next); if (next) $('bp-dnext').textContent = t('bp.dailyNext', { t: nextDaily() });
   // classements : le défi seulement pour la graine du jour UTC en cours (une partie commencée avant minuit UTC n'y entre pas)
   if (S.mode === 'daily') LB.submit('daily', S.score, S.dday); else if (S.mode === 'classic' || S.mode === 'chrono') LB.submit(S.mode, S.score);
   paintLb();
