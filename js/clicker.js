@@ -1643,8 +1643,11 @@ const DQ = { clicks: 400, forges: 40, comets: 3, sky: 2, ach: 2, snova: 1, time:
 const dayN = (d = new Date()) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 function dqEnsure() {
   const k = dayN(), d = S.dq;
-  if (d && d.day === k && Array.isArray(d.ids)) return d;
-  const y = dayN(new Date(Date.now() - 864e5)), streak = d && d.day === y && d.all ? (d.streak || 0) + 1 : 0;
+  // veille et lendemain au calendrier, pas à ± 24 h : le jour du passage à l'heure d'été n'en a que 23
+  const near = n => { const x = new Date(); x.setDate(x.getDate() + n); return dayN(x); };
+  // horloge locale revenue d'un jour (voyage vers l'ouest) : on garde la Veille en cours, sans rouvrir les primes payées
+  if (d && (d.day === k || d.day === near(1)) && Array.isArray(d.ids)) return d;
+  const y = near(-1), streak = d && d.day === y && d.all ? (d.streak || 0) + 1 : 0;
   const pool = ['clicks', 'forges', 'comets', 'sky', 'time'];
   if ((S.prestiges || 0) >= 1) pool.push('snova');
   if (Object.keys(S.ach).length < ACH.length - 3) pool.push('ach');
